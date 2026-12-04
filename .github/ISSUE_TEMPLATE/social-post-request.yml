@@ -1,0 +1,60 @@
+name: Social post request
+description: Propose a post for one of the project's social channels.
+title: "[Post] "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Posts follow the [posting guidelines](https://github.com/Pick-Your-AI/pick-your-ai-marketing/blob/main/social-media/posting-guidelines.md) and the [approvals flow](https://github.com/Pick-Your-AI/pick-your-ai-marketing/blob/main/social-media/approvals.md). Do not include personal data or credentials.
+  - type: dropdown
+    id: channel
+    attributes:
+      label: Channel
+      multiple: true
+      options:
+        - X / Twitter
+        - LinkedIn
+        - Bluesky
+        - Mastodon
+        - YouTube
+        - Reddit
+        - Discord
+        - Hacker News
+        - Product Hunt
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: draft
+    attributes:
+      label: Draft text
+      description: Use `est.` for estimates and `measured` for measurements. Keep the preview and synthetic-data qualification where the product is described.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources for every claim
+      description: Links or file paths. Write "none" only if the post makes no factual claim.
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link and UTM (optional)
+      description: Use the convention in analytics/utm-convention.md.
+  - type: input
+    id: timing
+    attributes:
+      label: Preferred timing (optional)
+      description: A date or event you choose; leave blank if there is none.
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Checks
+      options:
+        - label: The post does not call the project a registered non-profit or charity.
+          required: true
+        - label: The post contains no personal data beyond public GitHub logins.
+          required: true
