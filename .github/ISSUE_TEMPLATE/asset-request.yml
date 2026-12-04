@@ -1,0 +1,54 @@
+name: Asset request
+description: Ask for a logo variant, graphic, screenshot, slide or other marketing asset.
+title: "[Asset] "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include personal data, credentials or private information. Brand rules are in [brand-kit](https://github.com/Pick-Your-AI/pick-your-ai-marketing/blob/main/brand-kit/README.md).
+  - type: input
+    id: asset
+    attributes:
+      label: What asset do you need?
+      placeholder: "e.g. 1200x630 social card for the voice-builder demo"
+    validations:
+      required: true
+  - type: textarea
+    id: purpose
+    attributes:
+      label: Where and why will it be used?
+      description: Channel, page or event, and the audience.
+    validations:
+      required: true
+  - type: input
+    id: deadline
+    attributes:
+      label: Needed by (optional)
+      description: A date you choose; leave blank if there is none.
+  - type: textarea
+    id: sources
+    attributes:
+      label: Source material and facts to include
+      description: Link every fact or screenshot source. Say if anything shown is synthetic demonstration data.
+  - type: dropdown
+    id: format
+    attributes:
+      label: Preferred format
+      multiple: true
+      options:
+        - SVG
+        - PNG
+        - JPEG
+        - Slides
+        - Video
+        - Other
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Checks
+      options:
+        - label: The request contains no personal data beyond public GitHub logins.
+          required: true
+        - label: I have the right to share any third-party material I link.
+          required: true
