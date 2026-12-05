@@ -1,0 +1,16 @@
+{
+  "name": "pick-your-ai-discord-brief",
+  "private": true,
+  "type": "module",
+  "description": "Pick Your AI community brief for Discord: HTML/CSS printed to PDF with headless Chrome.",
+  "scripts": {
+    "preview": "node scripts/serve.mjs",
+    "render": "node scripts/render.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.0",
+    "@fontsource-variable/space-grotesk": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "playwright-core": "^1.65.2"
+  }
+}

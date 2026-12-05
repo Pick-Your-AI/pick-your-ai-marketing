@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Pick Your AI: community brief (December 2026)</title>
+    <meta name="author" content="Pick Your AI" />
+    <meta name="description" content="What Pick Your AI is building, the voice builder prototype, its data sources, what we have learned, a draft data schema and where help is wanted." />
+    <link rel="stylesheet" href="src/style.css" />
+    <script>
+      if (new URLSearchParams(location.search).get('theme') === 'light') document.documentElement.classList.add('light');
+    </script>
+  </head>
+  <body>
+    <!-- Every statement and its source is listed in README.md ("Facts and their sources"). -->
+
+    <!-- ============ 1. Cover, what we are building, what has been built ============ -->
+    <section class="page" id="p1">
+      <div class="cover-top">
+        <span>Community brief</span>
+        <span>4 December 2026</span>
+      </div>
+      <div class="cover-hero">
+        <img class="cloud" src="assets/cover-cloud.jpg" alt="" />
+        <div class="lockup">
+          <span class="brand-mark" aria-hidden="true">P</span>
+          <span class="brand-name">PickYour<span>AI</span></span>
+        </div>
+        <h1>Great AI starts<br />with the <em>right stack.</em></h1>
+        <div class="url"><a href="https://pickyour.ai/">pickyour.ai</a></div>
+        <div class="status">A volunteer project · preview</div>
+      </div>
+
+      <div class="section">
+        <p class="kicker">What we are building</p>
+        <p class="lead">
+          Pick Your AI is a volunteer project, being set up as a non-profit, building a builder for complete AI stacks in the spirit of a PC parts list. You choose a workload,
+          then models and infrastructure, and the builder shows compatibility, costs and the evidence behind each number. Unknown compatibility is never treated as compatible.
+        </p>
+        <p class="muted">
+          The site at <a href="https://pickyour.ai/">pickyour.ai</a> is a preview with synthetic data, and it says so on the page. Research and code are open on GitHub at
+          <a href="https://github.com/Pick-Your-AI">github.com/Pick-Your-AI</a>.
+        </p>
+      </div>
+
+      <div class="section">
+        <p class="kicker">What has been built so far</p>
+        <p class="small muted" style="margin-bottom: 2.4mm">
+          Mostly by Lars (<a href="https://github.com/lmvdz">@lmvdz</a>), the voice builder's lead maintainer. Dates are commit dates in the author's time zone.
+        </p>
+        <div class="timeline">
+          <div class="when">1 Dec</div>
+          <div class="what">
+            <p>Voice builder concept, data-source notes and a contract draft; a first local prototype you can talk to, with spoken replies and a replay test of recorded turns.</p>
+          </div>
+          <div class="when">2 Dec</div>
+          <div class="what">
+            <p>
+              The picker's steps, conditions and prompts moved into data. The isometric build figure, a capacity model with a speedometer, side-by-side comparison, and routes
+              beyond your own machine: assistant apps, model APIs, hosted open models and rented GPUs (a US price snapshot).
+            </p>
+          </div>
+          <div class="when">3 Dec</div>
+          <div class="what">
+            <p>
+              Teams, on-prem servers, regulated data and hybrid setups. Live GPU-rental and colocation prices. Speeds calibrated against public benchmarks, with measured runs
+              shown beside the estimates; a knowledge base of explained concepts; sourced quality scores; the guided tour; a catalog refresh to 37 models and 36 machines.
+              The prototype moved to its own repo (<a href="https://github.com/Pick-Your-AI/pick-your-ai-voice-builder/pull/3">PR #3</a>). Also: the hardware data PR
+              (<a href="https://github.com/Pick-Your-AI/pick-your-ai-hardware/pull/2">pick-your-ai-hardware #2</a>), 16 data-outreach email drafts
+              (<a href="https://github.com/Pick-Your-AI/pick-your-ai-research/pull/539">pick-your-ai-research #539</a>) and the
+              <a href="https://github.com/Pick-Your-AI/pick-your-ai-marketing">marketing repo</a> with a brand kit.
+            </p>
+          </div>
+          <div class="when">4 Dec</div>
+          <div class="what">
+            <p>End-to-end rehearsals of the guided tour and the fixes they found; a quality-against-price chart in the model picker; an announcement animation and this brief.</p>
+          </div>
+        </div>
+      </div>
+
+      <nav class="contents" aria-label="In this brief">
+        <a href="#p2"><b>2</b>The voice builder prototype</a>
+        <a href="#p3"><b>3</b>Data sources and how we keep them honest</a>
+        <a href="#p4"><b>4</b>What we have learned</a>
+        <a href="#p5"><b>5</b>A first data schema (draft)</a>
+        <a href="#p6"><b>6</b>Where help is wanted</a>
+      </nav>
+      <div class="foot"><span>Pick Your AI · community brief · 4 Dec 2026</span><span>1 / 6</span></div>
+    </section>
+
+    <!-- ============ 2. The voice builder prototype ============ -->
+    <section class="page" id="p2">
+      <header class="runhead">
+        <span class="lockup"><span class="brand-mark" aria-hidden="true">P</span><span class="brand-name">PickYour<span>AI</span></span></span>
+        <span>2 · Voice builder prototype</span>
+      </header>
+      <h2>The voice builder <em>prototype</em></h2>
+      <div class="status-row">
+        <span class="tag draft">prototype · local only, not deployed</span>
+        <span class="tag open">open for review: PR #3</span>
+        <span class="tag">replies are templates</span>
+      </div>
+      <p class="lead">
+        Say or click what you need. It compares the ways to run it: an assistant app, a model API, a hosted open model, a rented GPU or your own hardware, with speed, memory and
+        running-cost estimates. Code: <a href="https://github.com/Pick-Your-AI/pick-your-ai-voice-builder">Pick-Your-AI/pick-your-ai-voice-builder</a>.
+      </p>
+      <figure>
+        <img src="assets/shot-how-calculated.jpg" alt="The voice builder with the How is this calculated panel open: a speed estimate broken into steps, each with its source and check date, beside the isometric build figure." />
+        <figcaption><span class="label">voice builder prototype · estimates</span>"How is this calculated?" breaks a speed estimate into its steps; each step names its source and the date it was checked.</figcaption>
+      </figure>
+
+      <div class="features">
+        <div class="card">
+          <h3>Build figure</h3>
+          An isometric drawing of the build that assembles as each step is decided: model, machine, engine.
+        </div>
+        <div class="card">
+          <h3>Speed, explained</h3>
+          Estimates marked <span class="tag est">est.</span>, measured runs marked <span class="tag meas">measured</span>, and the step-by-step working on request.
+        </div>
+        <div class="card">
+          <h3>Run it</h3>
+          Launch commands built from the build's values and each engine's documented flags, marked as untested.
+        </div>
+        <div class="card">
+          <h3>Compare</h3>
+          Side by side: cost per million tokens at your use, break-even against an API, cash over 1, 3 and 5 years.
+        </div>
+        <div class="card">
+          <h3>Quality</h3>
+          Sourced benchmark scores per task, with vendor numbers labelled as vendor claims.
+        </div>
+        <div class="card">
+          <h3>Guided tour</h3>
+          "Take the tour" plays a scripted 20-step demo, about four and a half minutes.
+        </div>
+      </div>
+
+      <div class="facts-row">
+        <figure>
+          <img src="assets/shot-quality-price.jpg" alt="The model picker's chart of Arena score against price per million tokens, with the models no cheaper model beats joined by a stepped line." />
+          <figcaption><span class="label">voice builder prototype · estimates</span>Model picker: score against price per million tokens.</figcaption>
+        </figure>
+        <div class="card accent" style="font-size: 9pt">
+          <h3>How it talks</h3>
+          <p>
+            Speech in and out runs through ElevenLabs; a typed-request service (Jev) turns what you said into choices. The replies themselves are phrase templates:
+            <strong>no language model writes the text you see.</strong>
+          </p>
+          <p style="margin: 0">
+            <strong>Replay test: 166 of 171</strong> recorded turns come out as expected; the 5 misses are borderline speech readings. The recordings stay private.
+          </p>
+        </div>
+      </div>
+      <div class="foot"><span>Pick Your AI · community brief · 4 Dec 2026</span><span>2 / 6</span></div>
+    </section>
+
+    <!-- ============ 3. Data sources ============ -->
+    <section class="page" id="p3">
+      <header class="runhead">
+        <span class="lockup"><span class="brand-mark" aria-hidden="true">P</span><span class="brand-name">PickYour<span>AI</span></span></span>
+        <span>3 · Data sources</span>
+      </header>
+      <h2>Where the numbers <em>come from</em></h2>
+      <p class="lead">
+        Every number carries a source and the date it was checked. What we use, what we leave out, and why:
+        <a href="https://github.com/Pick-Your-AI/pick-your-ai-voice-builder/blob/344e5b31c279abfe9d004cffd5170ee64081e4f2/docs/DATA_SOURCES.md">docs/DATA_SOURCES.md</a>.
+      </p>
+
+      <div class="sources">
+        <div class="card wide">
+          <h3><span class="n">1</span>Prices and offers <span class="muted small" style="font-family: var(--body); font-weight: 400">US snapshot, 2 Dec 2026 (GPU rentals 3 Dec)</span></h3>
+          <div class="grid2" style="gap: 1mm 5mm">
+            <ul class="plain">
+              <li><strong>51 app plans</strong> from 10 vendors, <strong>46 API price sheets</strong> and <strong>472 open-model endpoints</strong>, from vendor and provider pages and the Hugging Face router list; AWS from its Price List API.</li>
+              <li><strong>GPU rentals:</strong> 671 live offers from 48 clouds via United Compute (CC BY 4.0), plus 105 rows checked by hand.</li>
+            </ul>
+            <ul class="plain">
+              <li><strong>Colocation:</strong> Watt &amp; Rack and Coloprice (CC BY 4.0). <strong>Electricity:</strong> EIA, Eurostat, Ofgem.</li>
+              <li><strong>Spot check:</strong> 25 values re-fetched; 24 matched, one matched only in part and its stale wording was fixed.</li>
+            </ul>
+          </div>
+          <div class="out">
+            <b>Left out</b>Anything derived from OpenRouter (rights). Vast.ai offers appear only through United Compute's CC BY data; we have asked for confirmation.
+          </div>
+        </div>
+        <div class="col">
+          <div class="card">
+            <h3><span class="n">2</span>Catalog</h3>
+            <strong>37 models</strong> in 16 families (Hugging Face API, pinned configs), <strong>36 machines</strong> (vendor specs and list prices), <strong>17 rental GPU types</strong>.
+            Derived values are labelled <span class="tag">[derived]</span>; a price that is not public says "not published", one we could not confirm says "not verified".
+          </div>
+          <div class="card">
+            <h3><span class="n">3</span>Speed</h3>
+            Estimates come from formulas, fitted to 5,535 measured single-stream llama.cpp runs from 11 public sources (llm-speed, RigBase, llama.cpp GitHub threads, benchmark repos),
+            plus smaller fits for Ollama, MLX and vLLM. The fit is tested on sources and on hardware it has not seen; low-confidence classes are flagged.
+            <strong>239 measured runs</strong> (4 of them phones, from Google's LiteRT-LM model cards) are shown beside the estimates.
+            <div class="out"><b>Never shown</b>Sources without display rights or a licence.</div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card">
+            <h3><span class="n">4</span>Quality</h3>
+            Epoch AI's own runs and its Capabilities Index (CC BY 4.0), LMArena (CC BY 4.0), Aider's leaderboard. Vendor numbers appear beside them, labelled as vendor claims.
+            Quantization loss comes from general studies and says so.
+            <div class="out"><b>Not used</b>Artificial Analysis (its terms); the SWE-bench leaderboard (non-commercial licence).</div>
+          </div>
+          <div class="card">
+            <h3><span class="n">5</span>Knowledge</h3>
+            <strong>81 explained concepts</strong> (engines, file formats, memory and bandwidth, KV cache, MoE, prices, privacy, what "est." means), each with dated primary sources.
+          </div>
+          <div class="card">
+            <h3><span class="n">6</span>Hardware data</h3>
+            <a href="https://github.com/Pick-Your-AI/pick-your-ai-hardware/pull/2">pick-your-ai-hardware #2</a> (open): 72 CPUs, 93 boards, 36 systems, 25 parts and price offers,
+            14 reference builds, with validators.
+          </div>
+        </div>
+      </div>
+
+      <p class="kicker" style="margin-top: 3.5mm">How a number reaches the screen</p>
+      <div class="pipeline" role="img" aria-label="Source, then checked date, then label, then screen">
+        <div class="step"><span class="i">01</span><b>Source</b>A vendor page, a price API, a CC BY dataset or a benchmark run we may show.</div>
+        <div class="arrow"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h13M11 5l5 5-5 5" /></svg></div>
+        <div class="step"><span class="i">02</span><b>Checked date</b>When we last read it; spot checks re-fetch a random sample.</div>
+        <div class="arrow"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h13M11 5l5 5-5 5" /></svg></div>
+        <div class="step"><span class="i">03</span><b>Label</b><span class="tag est">est.</span> <span class="tag meas">measured</span> <span class="tag">[derived]</span> <span class="tag">vendor claim</span> <span class="tag">not published</span></div>
+        <div class="arrow"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h13M11 5l5 5-5 5" /></svg></div>
+        <div class="step"><span class="i">04</span><b>Screen</b>Shown with its label and a link, and explained on request.</div>
+      </div>
+
+      <div class="card accent rules" style="margin-top: 2.5mm">
+        <h3>Honesty<br />rules</h3>
+        <ol>
+          <li>Every number has a source and a checked date.</li>
+          <li><span class="tag est">est.</span> for estimates, <span class="tag meas">measured</span> for measurements.</li>
+          <li>Unknown is never shown as 0, "free" or "pass".</li>
+          <li>Nothing is reused without permission.</li>
+          <li>Recordings of real people stay private.</li>
+        </ol>
+      </div>
+      <div class="foot"><span>Pick Your AI · community brief · 4 Dec 2026</span><span>3 / 6</span></div>
+    </section>
+
+    <!-- ============ 4. What we have learned ============ -->
+    <section class="page" id="p4">
+      <header class="runhead">
+        <span class="lockup"><span class="brand-mark" aria-hidden="true">P</span><span class="brand-name">PickYour<span>AI</span></span></span>
+        <span>4 · What we have learned</span>
+      </header>
+      <h2>What we have <em>learned</em></h2>
+      <p class="lead">Findings from building the prototype, each with why it matters and where it is written down. Document paths are in the voice builder repo.</p>
+
+      <div class="findings">
+        <div class="finding">
+          <h3>Speed is mostly bytes over bandwidth</h3>
+          <p>Each generated token reads the active weights and the conversation's KV cache from memory. Time per token ≈ bytes read ÷ memory bandwidth, plus a fixed cost per layer and per mixture-of-experts layer.</p>
+          <p class="why"><b>Why it matters:</b> the estimate can be shown step by step, and a faster card helps only if it moves those bytes faster.</p>
+          <p class="src">docs/LOAD_MODEL.md §7 · docs/DATA_SOURCES.md §5</p>
+        </div>
+        <div class="finding">
+          <h3>One source can skew a fit</h3>
+          <p>A source whose runs are all slower (power mode, older build) would drag a whole machine class down. The fit gives each source its own offset and is checked on sources and machines it has not seen.</p>
+          <p class="why"><b>Why it matters:</b> no single benchmark site decides how fast a class of machines looks.</p>
+          <p class="src">docs/LOAD_MODEL.md §7 · docs/calibration/</p>
+        </div>
+        <div class="finding">
+          <h3>Spec sheets are not comparable as printed</h3>
+          <p>The catalog listed GeForce cards' FP16 rate with FP32 accumulate (half speed) but the RTX PRO 6000's at full speed. Same chip, so prompt reading on the PRO 6000 came out about 4× too fast until measured runs showed it.</p>
+          <p class="why"><b>Why it matters:</b> vendor peaks are upper bounds; calibrate per class of machine.</p>
+          <p class="src">docs/LOAD_MODEL.md §7 · calibration report §6 (unpublished)</p>
+        </div>
+        <div class="finding">
+          <h3>A lower bound can only prove a miss</h3>
+          <p>When a model's cache size is known only as a lower bound (or not at all), it can show that the model will not fit, never that it will. Those fits and speeds say "unknown".</p>
+          <p class="why"><b>Why it matters:</b> no false "fits", the most expensive mistake for someone buying hardware.</p>
+          <p class="src">docs/PICKER_ARCHITECTURE.md §2 · app/estimator.js</p>
+        </div>
+        <div class="finding">
+          <h3>Unknown is not zero</h3>
+          <p>A missing price stays "not published"; a monthly cost with unknown parts is a known subtotal plus the named unknowns.</p>
+          <p class="why"><b>Why it matters:</b> a hidden zero makes an option look cheaper than it is.</p>
+          <p class="src">docs/DATA_SOURCES.md (offers)</p>
+        </div>
+        <div class="finding">
+          <h3>Names are not data</h3>
+          <p>Qwen3.5-122B weighs 125.1 B parameters; a "Flash" model is 180 B with 6 B active; gpt-oss has three different "4-bit" files.</p>
+          <p class="why"><b>Why it matters:</b> parameters and file versions need their own sourced fields, not parsing of names.</p>
+          <p class="src">docs/PICKER_ARCHITECTURE.md §2</p>
+        </div>
+        <div class="finding">
+          <h3>Much popular data can't be reused</h3>
+          <p>Artificial Analysis (its terms), the SWE-bench leaderboard (non-commercial licence), OpenRouter's API and Vast.ai's own site (its terms) are all left out on rights grounds.</p>
+          <p class="why"><b>Why it matters:</b> we ask data owners for permission instead (page 6).</p>
+          <p class="src">docs/DATA_SOURCES.md · quality notes (unpublished)</p>
+        </div>
+        <div class="finding">
+          <h3>Vendor and independent scores differ</h3>
+          <p>Llama 3.3 70B on GPQA Diamond: 50.5 by its vendor, 47.4 in Epoch AI's run. The reasoning setting alone moves gpt-oss-20b between 46.0 % and 60.8 %.</p>
+          <p class="why"><b>Why it matters:</b> show both, labelled, and always state the setting.</p>
+          <p class="src">docs/DATA_SOURCES.md §5c</p>
+        </div>
+        <div class="finding">
+          <h3>Smaller requests, same accuracy</h3>
+          <p>Asking only about routes still in play and capping the options sent cut the median interpretation request from 26.8k to 18.4k tokens (about 30 % smaller) and the median round trip from 288 to 194 ms, with the replay score unchanged.</p>
+          <p class="why"><b>Why it matters:</b> in a voice interface every delay is heard.</p>
+          <p class="src">commit f3f2b66 · docs/INTERACTION_MODEL.md §5</p>
+        </div>
+        <div class="finding">
+          <h3>Short voice fragments are the hard cases</h3>
+          <p>Misheard names ("coin" or "Quinn" for Qwen) and bare fragments such as "Best quality." each needed their own rule; the 5 remaining replay misses are borderline speech readings.</p>
+          <p class="why"><b>Why it matters:</b> recorded turns, replayed after each change, are how the rules improve.</p>
+          <p class="src">docs/INTERACTION_MODEL.md §2–3 · PR #3</p>
+        </div>
+      </div>
+      <div class="foot"><span>Pick Your AI · community brief · 4 Dec 2026</span><span>4 / 6</span></div>
+    </section>
+
+    <!-- ============ 5. A first data schema (draft) ============ -->
+    <section class="page" id="p5">
+      <header class="runhead">
+        <span class="lockup"><span class="brand-mark" aria-hidden="true">P</span><span class="brand-name">PickYour<span>AI</span></span></span>
+        <span>5 · Data schema (draft)</span>
+      </header>
+      <h2>A first data <em>schema</em></h2>
+      <div class="draft-banner"><b>Draft</b><span>Not final: a starting point for discussion. It is what prototyping the voice builder needed, as plain JSON files in its repo.</span></div>
+
+      <svg class="erd" viewBox="0 0 540 236" role="img" aria-label="Entity diagram of the voice builder's data files">
+        <defs>
+          <marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M0 0L8 4L0 8z" style="fill: var(--accent2)" />
+          </marker>
+          <marker id="ar2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M0 0L8 4L0 8z" style="fill: var(--line2)" />
+          </marker>
+        </defs>
+        <!-- catalog.json -->
+        <rect class="grp" x="4" y="4" width="314" height="228" rx="6" />
+        <text class="grp-label" x="14" y="17">app/catalog.json</text>
+
+        <rect class="box" x="14" y="26" width="92" height="44" rx="4" />
+        <text class="t" x="20" y="39">Family</text><text class="c" x="100" y="39" text-anchor="end">16</text>
+        <text class="f" x="20" y="51">name · spoken name</text><text class="f" x="20" y="60">example request</text>
+
+        <rect class="box" x="116" y="26" width="92" height="44" rx="4" />
+        <text class="t" x="122" y="39">Model</text><text class="c" x="202" y="39" text-anchor="end">37</text>
+        <text class="f" x="122" y="51">params: total, active</text><text class="f" x="122" y="59">shape · KV cache</text><text class="f" x="122" y="67">context · licence</text>
+
+        <rect class="box" x="218" y="26" width="92" height="44" rx="4" />
+        <text class="t" x="224" y="39">Version (file)</text><text class="c" x="304" y="39" text-anchor="end">216</text>
+        <text class="f" x="224" y="51">quant · bits · GB</text><text class="f" x="224" y="59">format · repo</text><text class="f" x="224" y="67">backends</text>
+
+        <rect class="box" x="14" y="84" width="92" height="44" rx="4" />
+        <text class="t" x="20" y="97">Machine</text><text class="c" x="100" y="97" text-anchor="end">36</text>
+        <text class="f" x="20" y="109">memory · bandwidth</text><text class="f" x="20" y="117">FP16 · power</text><text class="f" x="20" y="125">price + status</text>
+
+        <rect class="box" x="116" y="84" width="92" height="44" rx="4" />
+        <text class="t" x="122" y="97">Engine</text><text class="c" x="202" y="97" text-anchor="end">8</text>
+        <text class="f" x="122" y="109">formats · backends</text><text class="f" x="122" y="117">slots · KV options</text><text class="f" x="122" y="125">splits · calibration</text>
+
+        <rect class="box" x="218" y="84" width="92" height="44" rx="4" />
+        <text class="t" x="224" y="97">Rental GPU</text><text class="c" x="304" y="97" text-anchor="end">17</text>
+        <text class="f" x="224" y="109">bandwidth · backend</text><text class="f" x="224" y="117">confidence · source</text>
+
+        <rect class="box" x="14" y="146" width="92" height="40" rx="4" />
+        <text class="t" x="20" y="159">Assumptions</text><text class="c" x="100" y="159" text-anchor="end">82</text>
+        <text class="f" x="20" y="171">named estimator inputs</text><text class="f" x="20" y="179">note · source</text>
+
+        <rect class="box hub" x="116" y="146" width="92" height="40" rx="4" />
+        <text class="t" x="122" y="159">Build</text>
+        <text class="f" x="122" y="171">version + machine</text><text class="f" x="122" y="179">+ engine + context</text>
+
+        <rect class="box" x="218" y="146" width="92" height="40" rx="4" />
+        <text class="t" x="224" y="159">Estimate</text><text class="c" x="304" y="159" text-anchor="end">est.</text>
+        <text class="f" x="224" y="171">fit: pass/fail/unknown</text><text class="f" x="224" y="179">speed · memory · cost</text>
+
+        <path class="e" d="M106 48H114" marker-end="url(#ar)" />
+        <path class="e" d="M208 48H216" marker-end="url(#ar)" />
+        <path class="e" d="M162 128V144" marker-end="url(#ar)" />
+        <path class="e" d="M60 128V137H140V144" marker-end="url(#ar)" />
+        <path class="e" d="M264 70V77H213V137H186V144" marker-end="url(#ar)" />
+        <path class="e" d="M106 166H114" marker-end="url(#ar)" />
+        <path class="e" d="M208 166H216" marker-end="url(#ar)" />
+        <text class="el" x="14" y="202">Arrows: a family groups models; a model is published as file versions; a build</text>
+        <text class="el" x="14" y="211">combines one version, one machine, one engine and a context into an estimate.</text>
+        <text class="el" x="14" y="220">Measured runs are shown beside estimates; offers and scores refer to records by id.</text>
+
+        <!-- offers -->
+        <rect class="grp" x="326" y="4" width="210" height="160" rx="6" />
+        <text class="grp-label" x="336" y="17">app/offers/*.json · electricity.json</text>
+        <rect class="box" x="334" y="26" width="94" height="30" rx="4" /><text class="t" x="340" y="38">Plans</text><text class="c" x="422" y="38" text-anchor="end">51</text><text class="f" x="340" y="50">price · seats · policy</text>
+        <rect class="box" x="434" y="26" width="94" height="30" rx="4" /><text class="t" x="440" y="38">API sheets</text><text class="c" x="522" y="38" text-anchor="end">46</text><text class="f" x="440" y="50">input · cached · output</text>
+        <rect class="box" x="334" y="62" width="94" height="30" rx="4" /><text class="t" x="340" y="74">Endpoints</text><text class="c" x="422" y="74" text-anchor="end">472</text><text class="f" x="340" y="86">model · quant · price</text>
+        <rect class="box" x="434" y="62" width="94" height="30" rx="4" /><text class="t" x="440" y="74">Servers</text><text class="c" x="522" y="74" text-anchor="end">13</text><text class="f" x="440" y="86">on-prem · list price</text>
+        <rect class="box" x="334" y="98" width="94" height="30" rx="4" /><text class="t" x="340" y="110">Rentals</text><text class="c" x="422" y="110" text-anchor="end">776</text><text class="f" x="340" y="122">GPU · billing · hourly</text>
+        <rect class="box" x="434" y="98" width="94" height="30" rx="4" /><text class="t" x="440" y="110">Colocation</text><text class="c" x="522" y="110" text-anchor="end">22</text><text class="f" x="440" y="122">per kW-month · state</text>
+        <rect class="box" x="334" y="134" width="94" height="24" rx="4" /><text class="t" x="340" y="145">Electricity</text><text class="c" x="422" y="145" text-anchor="end">95</text><text class="f" x="340" y="154">per kWh · region</text>
+        <rect class="box" x="434" y="134" width="94" height="24" rx="4" /><text class="t" x="440" y="145">Compliance</text><text class="f" x="440" y="154">requirements</text>
+        <path class="e soft" d="M334 113H312" marker-end="url(#ar2)" />
+
+        <!-- measured and quality -->
+        <rect class="grp" x="326" y="172" width="210" height="60" rx="6" />
+        <text class="grp-label" x="336" y="185">app/measured.json · app/quality.json</text>
+        <rect class="box" x="334" y="192" width="94" height="32" rx="4" /><text class="t" x="340" y="204">Measured run</text><text class="c" x="422" y="204" text-anchor="end">239</text><text class="f" x="340" y="216">build · depth · tok/s</text>
+        <rect class="box" x="434" y="192" width="94" height="32" rx="4" /><text class="t" x="440" y="204">Quality score</text><text class="c" x="522" y="204" text-anchor="end">319</text><text class="f" x="440" y="216">model · test · score</text>
+        <path class="e soft" d="M334 208H322V176H312" marker-end="url(#ar2)" />
+      </svg>
+
+      <div class="schema-cols">
+        <div>
+          <table>
+            <thead>
+              <tr><th>Record</th><th>Fields (beyond source and date)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="ent">Model</td><td>repo, total and active parameters, experts, shape (blocks, hidden size, heads), KV cache (layers, KV heads, head size, window, state), max context, licence, "good for" from the model card</td></tr>
+              <tr><td class="ent">Version</td><td>quantization name, bits, size in GB, format (GGUF, safetensors, MLX, LiteRT), repository, backends</td></tr>
+              <tr><td class="ent">Machine</td><td>VRAM or unified memory and GPU share, bandwidth, FP16 rate, backends, power, GPUs per machine, NVLink, price {USD, scope, basis, date, status}</td></tr>
+              <tr><td class="ent">Engine</td><td>formats, backends, API, default slots and batching, KV-cache options, multi-GPU splits, offload modes, calibration per machine class</td></tr>
+              <tr><td class="ent">Offers</td><td>each price a fact; every file has a snapshot date, market, currency, rights note and an "excluded" list with reasons</td></tr>
+              <tr><td class="ent">Measured run</td><td>machine, model, version (exact or near), engine, cache depth, sessions, tokens per second, date, source, credit, link</td></tr>
+              <tr><td class="ent">Quality score</td><td>model, benchmark, score, unit, who ran it, confidence interval, votes, published date</td></tr>
+            </tbody>
+          </table>
+          <p class="kicker" style="margin-top: 2.6mm">One pattern for every fact</p>
+          <div class="factbox">{ <span class="k">"value"</span>: …, <span class="k">"unit"</span>: <span class="s">"USD/month"</span>,
+  <span class="k">"source"</span>: <span class="s">"https://…"</span>, <span class="k">"checked"</span>: <span class="s">"2026-12-02"</span>,
+  <span class="k">"status"</span>: <span class="s">"sourced | inferred | unknown"</span> }</div>
+          <p class="small muted" style="margin: 0">Licence and credit sit with each source. On screen the status becomes <span class="tag est">est.</span> <span class="tag meas">measured</span> <span class="tag">[derived]</span> or "not published".</p>
+        </div>
+        <div class="side">
+          <div class="card">
+            <h3>Against the shared contract</h3>
+            CompleteDotTech's import (<a href="https://github.com/Pick-Your-AI/pick-your-ai-voice-builder/pull/2">voice builder PR #2</a>, open) maps an earlier snapshot to the research
+            contract v1:
+            <ul class="plain" style="margin-top: 1mm">
+              <li><strong>Maps today:</strong> 17 v1 items (7 model providers, 5 GPUs, 5 workloads) and 3 launch prices.</li>
+              <li><strong>Not yet:</strong> models and engines miss required v1 fields; whole machines, quantized files, estimator inputs and electricity prices have no v1 kind. They become proposed next-version records.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Proposed additions</h3>
+            <a href="https://github.com/Pick-Your-AI/pick-your-ai-voice-builder/blob/344e5b31c279abfe9d004cffd5170ee64081e4f2/docs/CONTRACT_PROPOSAL_DRAFT.md">CONTRACT_PROPOSAL_DRAFT.md</a> (a draft, not yet posted):
+            memory and CPU metrics, where the model sits (GPU or RAM), headroom, bandwidth and unified memory, owned machines, model shape, a record for quantized files, engine offload modes, offload-aware fit rules and an estimator registry.
+          </div>
+          <div class="card">
+            <h3>Where it goes next</h3>
+            <a href="https://github.com/Pick-Your-AI/pick-your-ai-schema">pick-your-ai-schema</a>: the database design (Postgres, migrations, ID decisions), built on the shared contract.
+            Schema follow-ups are being discussed in the team's issue tracker.
+          </div>
+        </div>
+      </div>
+      <div class="foot"><span>Pick Your AI · community brief · 4 Dec 2026</span><span>5 / 6</span></div>
+    </section>
+
+    <!-- ============ 6. Where help is wanted ============ -->
+    <section class="page" id="p6">
+      <header class="runhead">
+        <span class="lockup"><span class="brand-mark" aria-hidden="true">P</span><span class="brand-name">PickYour<span>AI</span></span></span>
+        <span>6 · Where help is wanted</span>
+      </header>
+      <h2>Where help is <em>wanted</em></h2>
+      <p class="lead">You don't need to write code to help. Three things help most right now.</p>
+
+      <div class="asks">
+        <div class="card">
+          <h3>1 · Share benchmark runs</h3>
+          If you own the hardware: runs you are happy to share under <strong>CC0 or CC BY</strong>. Most useful: dense and mixture-of-experts models at several context depths,
+          with the exact file size, the llama.cpp build and the backend.
+        </div>
+        <div class="card">
+          <h3>What a useful run includes</h3>
+          <ul class="plain small">
+            <li>machine: GPU or chip, memory, CPU</li>
+            <li>model file name and exact size in bytes</li>
+            <li>engine and build (llama.cpp build number), backend (CUDA, Metal, Vulkan, ROCm)</li>
+            <li>tokens already in the cache, prompt and output lengths, tokens per second</li>
+            <li>date, and the licence you share it under</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>2 · Review the open PRs</h3>
+          <ul class="plain" style="margin-top: 1mm">
+            <li><a href="https://github.com/Pick-Your-AI/pick-your-ai-voice-builder/pull/3">voice builder #3</a>: the prototype and its history</li>
+            <li><a href="https://github.com/Pick-Your-AI/pick-your-ai-hardware/pull/2">hardware #2</a>: CPUs, boards, systems and reference builds</li>
+          </ul>
+          Comments on the schema draft (page 5) are welcome too.
+        </div>
+        <div class="card">
+          <h3>Try the prototype</h3>
+          It runs on your own machine: Node 22 or later, <code>npm ci</code>, <code>npm start</code>. Speech and interpretation need your own ElevenLabs and Jev keys; the
+          <a href="https://github.com/Pick-Your-AI/pick-your-ai-voice-builder/blob/344e5b31c279abfe9d004cffd5170ee64081e4f2/README.md">README</a> has the steps.
+        </div>
+        <div class="card wide">
+          <h3>3 · Know someone at a data owner?</h3>
+          We are asking these data owners for permission to use their data, or for API access. An introduction to the right person helps.
+          <div class="owners">
+            <span>TechPowerUp</span><span>Geizhals</span><span>eBay</span><span>Puget</span><span>Bizon</span><span>Exxact</span><span>Thinkmate</span><span>Lambda</span><span>Broadberry</span><span>Supermicro</span><span>IT Creations</span><span>ServerMonkey</span><span>Watt &amp; Rack</span><span>Coloprice</span><span>United Compute</span>
+          </div>
+          <span class="muted small">Puget to ServerMonkey are system builders. Pending on our side: API keys for EIA, NLR, Best Buy and eBay are being registered.</span>
+        </div>
+      </div>
+
+      <p class="kicker" style="margin-top: 5mm">Links</p>
+      <div class="links">
+        <div><a href="https://pickyour.ai/">pickyour.ai</a><span>the preview site (synthetic data)</span></div>
+        <div><a href="https://github.com/Pick-Your-AI">github.com/Pick-Your-AI</a><span>all public repos</span></div>
+        <div><a href="https://github.com/Pick-Your-AI/pick-your-ai-voice-builder">pick-your-ai-voice-builder</a><span>the prototype</span></div>
+        <div><a href="https://github.com/Pick-Your-AI/pick-your-ai-hardware">pick-your-ai-hardware</a><span>hardware records</span></div>
+        <div><a href="https://github.com/Pick-Your-AI/pick-your-ai-research">pick-your-ai-research</a><span>research, contract v1</span></div>
+        <div><a href="https://github.com/Pick-Your-AI/pick-your-ai-schema">pick-your-ai-schema</a><span>database design</span></div>
+      </div>
+
+      <div class="endcard">
+        <div>
+          <div class="lockup"><span class="brand-mark" aria-hidden="true">P</span><span class="brand-name">PickYour<span>AI</span></span></div>
+          <div class="headline" style="margin-top: 3mm">Great AI starts<br />with the <em>right stack.</em></div>
+        </div>
+        <div class="meta">
+          <a href="https://pickyour.ai/">pickyour.ai</a><br />
+          A volunteer project · preview<br />
+          Screens show the voice builder prototype;<br />its numbers are estimates.
+        </div>
+      </div>
+      <div class="foot"><span>Pick Your AI · community brief · 4 Dec 2026</span><span>6 / 6</span></div>
+    </section>
+  </body>
+</html>

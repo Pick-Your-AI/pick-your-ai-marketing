@@ -53,6 +53,7 @@ It holds guidance and templates. It does not hold the product, the research or t
 | [content/](content/README.md)                                     | Blog, newsletter and changelog templates, editorial calendar                                                              |
 | [campaigns/](campaigns/README.md)                                 | Launch plan template and the first campaign skeleton (voice-builder demo)                                                 |
 | [community-and-events/](community-and-events/README.md)           | Talks and CFP tracker, meetup kit, demo-day script pointer                                                                |
+| [briefs/](briefs/README.md)                                       | Shareable PDF briefs built from HTML/CSS (first: the Discord community brief)                                             |
 | [partnerships-and-outreach/](partnerships-and-outreach/README.md) | Pointer to the data outreach drafts and the staged sending plan                                                           |
 | [website-and-seo/](website-and-seo/README.md)                     | Messaging hierarchy, page copy guidelines, social card specs, keyword research template                                   |
 | [analytics/](analytics/README.md)                                 | Privacy-respecting metrics plan and UTM convention                                                                        |
