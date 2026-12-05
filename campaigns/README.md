@@ -10,10 +10,11 @@ Planned and past marketing campaigns, each in one file, using the [launch plan t
 
 ## Contents
 
-| File                                                         | Purpose                           |
-| ------------------------------------------------------------ | --------------------------------- |
-| [launch-plan-template.md](launch-plan-template.md)           | Reusable launch plan template     |
-| [voice-builder-demo-launch.md](voice-builder-demo-launch.md) | First campaign skeleton, no dates |
+| File                                                         | Purpose                                                                               |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
+| [launch-plan-template.md](launch-plan-template.md)           | Reusable launch plan template                                                         |
+| [voice-builder-demo-launch.md](voice-builder-demo-launch.md) | First campaign skeleton, no dates                                                     |
+| [twitter-gif/](twitter-gif/README.md)                        | Announcement animation for X: source, render command, sources of every on-screen fact |
 
 ## Links
 

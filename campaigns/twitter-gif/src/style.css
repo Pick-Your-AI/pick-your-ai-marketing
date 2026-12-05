@@ -1,0 +1,424 @@
+/*
+ * Colours and type from the website (pick-your-ai-website src/styles/mock.css, index.css,
+ * fonts.css; dark theme) as listed in brand-kit/colours.md and brand-kit/typography.md.
+ * Fonts: the same OFL families, installed from @fontsource (npm install), not committed.
+ */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-weight: 300 700;
+  src: url('/node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-weight: 100 1000;
+  src: url('/node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-weight: 400;
+  src: url('/node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-weight: 600;
+  src: url('/node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-600-normal.woff2') format('woff2');
+}
+
+:root {
+  --bg: #080e16;
+  --bg2: #0d1420;
+  --surface: #101927;
+  --surface2: #15202f;
+  --surface3: #1a2939;
+  --line: #263441;
+  --line2: #334351;
+  --text: #eaf2f3;
+  --muted: #91a5b3;
+  --accent: #69e5bd;
+  --accent2: #28b899;
+  --on-accent: #072b25;
+  --display: 'Space Grotesk', sans-serif;
+  --body: 'DM Sans', sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+  --pad: 72px;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+#stage {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+#gl,
+#art {
+  position: absolute;
+  inset: 0;
+}
+#art {
+  overflow: visible;
+}
+
+/* Titles: the site's h1 style (display face, tight tracking, accent on the closing words). */
+.title {
+  position: absolute;
+  left: var(--pad);
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  white-space: pre-line;
+  line-height: 1.04;
+}
+.title em,
+.headline em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+/* The request: a hero-pill tag and a chip like the voice builder's input. */
+#request {
+  position: absolute;
+  left: var(--pad);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.tag {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 22px;
+  border: 1.5px solid #69e5bd59;
+  border-radius: 999px;
+  background: #69e5bd0f;
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 28px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.tag .dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 14px #69e5bd;
+}
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 16px 30px 16px 16px;
+  border: 1.5px solid var(--line2);
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: 0 18px 50px #0009;
+}
+.mic {
+  position: relative;
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.mic svg {
+  width: 34px;
+  height: 34px;
+}
+.mic .ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+}
+.chip .text {
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+#untyped {
+  color: transparent;
+}
+.caret {
+  display: inline-block;
+  width: 3px;
+  height: 1.05em;
+  margin: 0 1px -0.16em;
+  background: var(--accent);
+}
+
+/* Part labels on the plate. */
+#labels .label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 8px 18px;
+  border: 1.5px solid #69e5bd66;
+  border-radius: 10px;
+  background: #0d1420e6;
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 30px;
+  color: var(--accent);
+  white-space: nowrap;
+}
+#leaders line {
+  stroke: #69e5bd99;
+  stroke-width: 2;
+}
+#leaders circle {
+  fill: var(--accent);
+}
+
+/* Plate drawing. */
+.face-top {
+  fill: var(--surface);
+}
+.face-right {
+  fill: #0b121c;
+}
+.face-front {
+  fill: #0d1622;
+}
+.rim {
+  fill: none;
+  stroke: #69e5bd33;
+  stroke-width: 1.5;
+}
+.bay {
+  fill: #080e16;
+  stroke: #69e5bd55;
+  stroke-width: 1.5;
+  stroke-dasharray: 6 6;
+}
+.screw {
+  fill: var(--surface3);
+  stroke: #69e5bd66;
+  stroke-width: 1.2;
+}
+.tick {
+  stroke: #69e5bd40;
+  stroke-width: 1.5;
+}
+.outline line {
+  stroke: #69e5bdcc;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 1 1;
+}
+.part polygon,
+.part line {
+  stroke-linejoin: round;
+}
+.p-top {
+  fill: var(--surface3);
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.p-right {
+  fill: #101927;
+  stroke: #69e5bdaa;
+  stroke-width: 2;
+}
+.p-front {
+  fill: #131e2c;
+  stroke: #69e5bdaa;
+  stroke-width: 2;
+}
+.die {
+  fill: #0f766e;
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.pin,
+.vent,
+.fin {
+  stroke: #69e5bd99;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.led {
+  fill: var(--accent);
+}
+.meter-track {
+  fill: #080e16;
+  stroke: #69e5bd66;
+  stroke-width: 1.5;
+}
+.meter-fill {
+  fill: var(--accent2);
+}
+
+/* Shortlist: route names only. */
+#routes {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+#routes li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 92px;
+  padding: 0 30px;
+  border: 1.5px solid var(--line2);
+  border-radius: 16px;
+  background: var(--surface);
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 40px;
+  letter-spacing: -0.02em;
+}
+#routes li.fit {
+  border-color: var(--accent);
+  background: #10202a;
+}
+.fits {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 30px;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+.fits svg {
+  width: 44px;
+  height: 44px;
+}
+
+/* End card: the site's header lockup (layout.tsx Brand, mock.css .brand-mark / .brand-name). */
+#end {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.lockup {
+  display: flex;
+  align-items: center;
+  gap: 0.52em;
+  font-size: 92px;
+}
+/* Proportions of the site's 34 px mark beside its 21 px name. */
+.brand-mark {
+  font-size: 1.095em;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 1.48em;
+  height: 1.48em;
+  border-radius: 0.39em;
+  background: var(--accent);
+  color: #07312a;
+  font-family: var(--display);
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 0 1.2em #69e5bd30;
+}
+.brand-mark:after {
+  content: '';
+  position: absolute;
+  width: 0.217em;
+  height: 0.217em;
+  right: 0.26em;
+  top: 0.3em;
+  border-radius: 50%;
+  background: #07312a;
+}
+.brand-name {
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: -0.057em;
+}
+.brand-name span {
+  color: var(--accent);
+}
+.headline {
+  margin: 64px 0 0;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 72px;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  white-space: pre-line;
+}
+.url {
+  margin-top: 46px;
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 50px;
+  color: var(--accent);
+}
+.status {
+  margin-top: 26px;
+  font-size: 30px;
+  color: var(--muted);
+}
+
+/* Square 1080 × 1080. */
+.square .title {
+  top: 84px;
+  width: 936px;
+  font-size: 80px;
+}
+.square #request {
+  right: var(--pad);
+  bottom: var(--pad);
+}
+.square #routes {
+  top: 650px;
+}
+
+/* Wide 1600 × 900: copy on the left, the cloud and the plate on the right. */
+.wide .title {
+  width: 780px;
+  font-size: 78px;
+}
+.wide #hook {
+  top: 340px;
+}
+.wide #ask,
+.wide #compare {
+  top: 150px;
+}
+.wide #request {
+  top: 400px;
+  width: 640px;
+}
+.wide .chip {
+  border-radius: 28px;
+}
+.wide #routes {
+  top: 420px;
+  right: auto;
+  width: 600px;
+}
+.wide .headline {
+  font-size: 76px;
+}
