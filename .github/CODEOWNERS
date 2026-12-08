@@ -1,0 +1,8 @@
+# Scoped review ownership for vocabulary foundation and agent-reading files.
+# GitHub branch/ruleset CODEOWNERS enforcement is configured separately.
+/INDEX.md             @Pick-Your-AI/lead-maintainers-marketing
+/GLOSSARY.md          @Pick-Your-AI/lead-maintainers-marketing
+/ROADMAP.md           @Pick-Your-AI/lead-maintainers-marketing
+/llms.txt             @Pick-Your-AI/lead-maintainers-marketing
+/AGENTS.md            @Pick-Your-AI/lead-maintainers-marketing
+/.github/CODEOWNERS   @Pick-Your-AI/lead-maintainers-marketing

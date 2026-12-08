@@ -1,0 +1,47 @@
+# Repository Index — `pick-your-ai-marketing`
+
+> Inventory of verified files on `main` and the local vocabulary foundation introduced for review (`#9`–`#13`). An index points to where definitions and rules live; it does not define domain terms itself.
+
+## Verified files on `main` (commit `35ca71c2006d4f1a1d2443bc61d8d14880c9ed47`)
+
+| Path | Role & vocabulary scope |
+|---|---|
+| [README.md](README.md) | Repository title (`Pick Your AI` / `pick-your-ai-marketing`) and scope line (`README.md:2`): brand kit, social media, public relations, content, campaigns, community, and events. |
+| [LICENSE](LICENSE) | MIT License (`Copyright (c) 2026 Pick Your AI`). |
+| [.github/workflows/pullfrog.yml](.github/workflows/pullfrog.yml) | Manual `workflow_dispatch` Pullfrog agent runner (`pullfrog/pullfrog@v0`, `contents: read`, `id-token: write`) taking caller `prompt` and `name` inputs and listing provider API key / hosted endpoint env-var slots. |
+| [assets/bluesky/cover.svg](assets/bluesky/cover.svg) | Vector Bluesky cover (`1500x500`) carrying `<title>Pick Your AI</title>`, `<desc>` copy, `"Build a compatible AI stack, part by part."` tagline, and teal palette hex colors (`#0f766e`, `#042f2e`, `#fbbf24`, `#fff`). |
+| [assets/bluesky/cover.jpg](assets/bluesky/cover.jpg) | Rasterized Bluesky cover render derived from `assets/bluesky/cover.svg`. |
+| [assets/bluesky/previews/360.png](assets/bluesky/previews/360.png) | Bluesky avatar/crop clearance preview rendered at `360px` width. |
+| [assets/bluesky/previews/600.png](assets/bluesky/previews/600.png) | Bluesky avatar/crop clearance preview rendered at `600px` width. |
+| [assets/linkedin/cover.svg](assets/linkedin/cover.svg) | Vector LinkedIn cover (`1512x256`) carrying `<title>Pick Your AI</title>`, `<desc>` copy (`wordmark`, `modular components`), `"Build a compatible AI stack, part by part."` tagline, and teal palette hex colors (`#0f766e`, `#f0fdfa`, `#5eead4`, `#fbbf24`, `#fff`). |
+| [assets/linkedin/cover.png](assets/linkedin/cover.png) | Rasterized LinkedIn cover render derived from `assets/linkedin/cover.svg`. |
+| [assets/linkedin/previews/375.png](assets/linkedin/previews/375.png) | LinkedIn avatar/crop clearance preview rendered at `375px` width. |
+| [assets/linkedin/previews/941.png](assets/linkedin/previews/941.png) | LinkedIn avatar/crop clearance preview rendered at `941px` width. |
+| [assets/linkedin/previews/1440.png](assets/linkedin/previews/1440.png) | LinkedIn avatar/crop clearance preview rendered at `1440px` width. |
+
+## Vocabulary foundation files (this change)
+
+| Path | Role & vocabulary scope |
+|---|---|
+| [INDEX.md](INDEX.md) | This verified inventory of `main` files, vocabulary foundation docs, and unmerged proposals. |
+| [GLOSSARY.md](GLOSSARY.md) | Draft marketing domain glossary mapped to `Knowledge-Base` `upper.*` classes, plus verbatim `term.meta.*` entries and label disambiguations. |
+| [ROADMAP.md](ROADMAP.md) | Local delivery milestones grounded in open issues and PRs (`#1`, `#6`, `#9`–`#13`). |
+| [llms.txt](llms.txt) | Static AI-reader entry point citing pinned `Knowledge-Base`, repository boundaries, and `data-quality#9` untrusted external text inoculation. |
+| [AGENTS.md](AGENTS.md) | Root agent instructions linking local vocabulary docs, `Knowledge-Base` dictionary references, factual/brand boundaries, and untrusted-text inoculation. |
+| [.github/CODEOWNERS](.github/CODEOWNERS) | Scoped review ownership for the six vocabulary foundation files assigned to `@Pick-Your-AI/lead-maintainers-marketing`. |
+
+## Upstream vocabulary single source of truth
+
+- Pinned `Pick-Your-AI/Knowledge-Base` revision: `2927363c509d91bd800086ca124be5f181ae9a02`
+  - Upper ontology classes: [`dictionary/upper.json`](https://github.com/Pick-Your-AI/Knowledge-Base/blob/2927363c509d91bd800086ca124be5f181ae9a02/dictionary/upper.json)
+  - Dictionary terms: [`dictionary/terms.json`](https://github.com/Pick-Your-AI/Knowledge-Base/blob/2927363c509d91bd800086ca124be5f181ae9a02/dictionary/terms.json)
+- Paired `Knowledge-Base` handback target: `vocab/pick-your-ai-marketing.yaml` (`handback: draft`).
+
+## Proposed / unmerged work (not yet on `main`)
+
+The items below exist only in open pull requests or tracking issues and MUST NOT be treated as merged or live on `main`:
+
+- **Initial marketing structure ([PR #1](https://github.com/Pick-Your-AI/pick-your-ai-marketing/pull/1), `docs/initial-structure`):** Open (`CHANGES_REQUESTED`). Proposes workstream folders (`brand-kit/`, `social-media/`, `public-relations/`, `content/`, `campaigns/`, `community-and-events/`, `partnerships-and-outreach/`, `website-and-seo/`, `analytics/`, `legal-and-compliance/`, `assets/`), issue/PR templates, `.github/showcase.yml`, `CONTRIBUTING.md`, `AGENTS.md`, and `README.md` edits. Owner decisions (product name spelling and master palette) and review fixes remain open.
+- **X announcement animation campaign ([PR #6](https://github.com/Pick-Your-AI/pick-your-ai-marketing/pull/6), `contrib/lmvdz/twitter-gif`):** Open (`CHANGES_REQUESTED`). Proposes `campaigns/twitter-gif/` and a `campaigns/README.md` update; depends on `PR #1` and brand-lockup / copy updates.
+- **Pullfrog automated review workflows ([PR #8](https://github.com/Pick-Your-AI/pick-your-ai-marketing/pull/8), `pullfrog-review`):** Open. Proposes `.github/workflows/pullfrog-review.yml`, `.github/workflows/pullfrog-issue-review.yml`, and `AGENTS.md`.
+- **Vocabulary foundation & `Knowledge-Base` handback (`#9`–`#13`):** Open tracking issues for index, glossary, CODEOWNERS, dictionary freeze selection, and `llms.txt` / prompt-injection inoculation.
