@@ -28,7 +28,7 @@
 | [ROADMAP.md](ROADMAP.md) | Local delivery milestones grounded in open issues and PRs (`#1`, `#6`, `#9`–`#13`). |
 | [llms.txt](llms.txt) | Static AI-reader entry point citing pinned `Knowledge-Base`, repository boundaries, and `data-quality#9` untrusted external text inoculation. |
 | [AGENTS.md](AGENTS.md) | Root agent instructions linking local vocabulary docs, `Knowledge-Base` dictionary references, factual/brand boundaries, and untrusted-text inoculation. |
-| [.github/CODEOWNERS](.github/CODEOWNERS) | Scoped review ownership for the six vocabulary foundation files assigned to `@Pick-Your-AI/lead-maintainers-marketing`. |
+| [.github/CODEOWNERS](.github/CODEOWNERS) | Scoped review ownership: the six vocabulary foundation files (`@Pick-Your-AI/lead-maintainers-marketing`) and `.brand-check.yml` exceptions (marketing leads plus the brand kit owners, brand kit decision 0005). |
 
 ## Brand kit link
 
