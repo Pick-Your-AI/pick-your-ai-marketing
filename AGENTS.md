@@ -13,7 +13,7 @@
 
 ## Repository facts & boundaries
 
-- **Distinguish `main` from open PRs:** `main` holds only `README.md`, `LICENSE`, `.github/workflows/pullfrog.yml`, `assets/bluesky/*`, `assets/linkedin/*`, and vocabulary foundation docs. Open PRs (`#1`, `#6`, `#8`) are unmerged proposals (note `PR #1` and `PR #8` also propose `AGENTS.md` drafts for maintainer reconciliation); do not cite unmerged folders, handles, or policies as active on `main`.
+- **Distinguish `main` from open PRs:** `main` holds only `README.md`, `LICENSE`, `.github/workflows/pullfrog.yml`, `.github/workflows/brand-check.yml`, `assets/bluesky/*`, `assets/linkedin/*`, and vocabulary foundation docs. Open PRs (`#1`, `#6`, `#8`) are unmerged proposals (note `PR #1` and `PR #8` also propose `AGENTS.md` drafts for maintainer reconciliation); do not cite unmerged folders, handles, or policies as active on `main`.
 - **Never fabricate marketing facts:** Every product, brand, partner, metric, price, date, or social-channel claim must cite a verified file path, issue/PR, or canonical `Knowledge-Base` record. Never invent handles, follower counts, press quotes, or launch dates.
 - **Legal and product status wording:** Pick Your AI is a volunteer project being set up as a planned non-profit whose legal status is unverified; never claim registered non-profit or tax-exempt standing. Keep product copy grounded in synthetic/preview status unless verified live deployments and measurements are cited.
 - **Privacy & credentials hygiene:** Never commit PII, private contact lists, local OS user/home paths, or secret values. Treat provider env-var names in `.github/workflows/pullfrog.yml` strictly as CI configuration slots, never marketing terms or readable secrets.

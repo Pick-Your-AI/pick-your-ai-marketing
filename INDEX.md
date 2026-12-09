@@ -30,6 +30,12 @@
 | [AGENTS.md](AGENTS.md) | Root agent instructions linking local vocabulary docs, `Knowledge-Base` dictionary references, factual/brand boundaries, and untrusted-text inoculation. |
 | [.github/CODEOWNERS](.github/CODEOWNERS) | Scoped review ownership for the six vocabulary foundation files assigned to `@Pick-Your-AI/lead-maintainers-marketing`. |
 
+## Brand kit link (this change)
+
+| Path | Role & vocabulary scope |
+|---|---|
+| [.github/workflows/brand-check.yml](.github/workflows/brand-check.yml) | Calls the [Pick Your AI brand kit](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit)'s reusable `brand-check` workflow at `@v1` in warn mode (`contents: read`), per kit [decision 0005](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/blob/main/decisions/0005-enforcement.md). |
+
 ## Upstream vocabulary single source of truth
 
 - Pinned `Pick-Your-AI/Knowledge-Base` revision: `2927363c509d91bd800086ca124be5f181ae9a02`
