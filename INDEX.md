@@ -30,7 +30,7 @@
 | [AGENTS.md](AGENTS.md) | Root agent instructions linking local vocabulary docs, `Knowledge-Base` dictionary references, factual/brand boundaries, and untrusted-text inoculation. |
 | [.github/CODEOWNERS](.github/CODEOWNERS) | Scoped review ownership for the six vocabulary foundation files assigned to `@Pick-Your-AI/lead-maintainers-marketing`. |
 
-## Brand kit link (this change)
+## Brand kit link
 
 | Path | Role & vocabulary scope |
 |---|---|
