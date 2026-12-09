@@ -28,7 +28,13 @@
 | [ROADMAP.md](ROADMAP.md) | Local delivery milestones grounded in open issues and PRs (`#1`, `#6`, `#9`–`#13`). |
 | [llms.txt](llms.txt) | Static AI-reader entry point citing pinned `Knowledge-Base`, repository boundaries, and `data-quality#9` untrusted external text inoculation. |
 | [AGENTS.md](AGENTS.md) | Root agent instructions linking local vocabulary docs, `Knowledge-Base` dictionary references, factual/brand boundaries, and untrusted-text inoculation. |
-| [.github/CODEOWNERS](.github/CODEOWNERS) | Scoped review ownership for the six vocabulary foundation files assigned to `@Pick-Your-AI/lead-maintainers-marketing`. |
+| [.github/CODEOWNERS](.github/CODEOWNERS) | Scoped review ownership: the six vocabulary foundation files (`@Pick-Your-AI/lead-maintainers-marketing`) and `.brand-check.yml` exceptions (marketing leads; the brand kit owners join once they have write access here, brand kit decision 0005 and brand-kit #18). |
+
+## Brand kit link
+
+| Path | Role & vocabulary scope |
+|---|---|
+| [.github/workflows/brand-check.yml](.github/workflows/brand-check.yml) | Calls the [Pick Your AI brand kit](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit)'s reusable `brand-check` workflow at `@v1` in warn mode (`contents: read`), per kit [decision 0005](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/blob/main/decisions/0005-enforcement.md). |
 
 ## Upstream vocabulary single source of truth
 
@@ -41,7 +47,7 @@
 
 The items below exist only in open pull requests or tracking issues and MUST NOT be treated as merged or live on `main`:
 
-- **Initial marketing structure ([PR #1](https://github.com/Pick-Your-AI/pick-your-ai-marketing/pull/1), `docs/initial-structure`):** Open (`CHANGES_REQUESTED`). Proposes workstream folders (`brand-kit/`, `social-media/`, `public-relations/`, `content/`, `campaigns/`, `community-and-events/`, `partnerships-and-outreach/`, `website-and-seo/`, `analytics/`, `legal-and-compliance/`, `assets/`), issue/PR templates, `.github/showcase.yml`, `CONTRIBUTING.md`, `AGENTS.md`, and `README.md` edits. Owner decisions (product name spelling and master palette) and review fixes remain open.
+- **Initial marketing structure ([PR #1](https://github.com/Pick-Your-AI/pick-your-ai-marketing/pull/1), `docs/initial-structure`):** Open (`CHANGES_REQUESTED`). Proposes workstream folders (`brand-kit/`, `social-media/`, `public-relations/`, `content/`, `campaigns/`, `community-and-events/`, `partnerships-and-outreach/`, `website-and-seo/`, `analytics/`, `legal-and-compliance/`, `assets/`), issue/PR templates, `.github/showcase.yml`, `CONTRIBUTING.md`, `AGENTS.md`, and `README.md` edits. Review fixes remain open. The owner decisions it listed are now recorded in [pick-your-ai-brand-kit](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/tree/main/decisions) (product name: "Pick Your AI"; palette: navy and mint interfaces with the teal mark), and its `brand-kit/` draft was imported there (#15).
 - **X announcement animation campaign ([PR #6](https://github.com/Pick-Your-AI/pick-your-ai-marketing/pull/6), `contrib/lmvdz/twitter-gif`):** Open (`CHANGES_REQUESTED`). Proposes `campaigns/twitter-gif/` and a `campaigns/README.md` update; depends on `PR #1` and brand-lockup / copy updates.
 - **Pullfrog automated review workflows ([PR #8](https://github.com/Pick-Your-AI/pick-your-ai-marketing/pull/8), `pullfrog-review`):** Open. Proposes `.github/workflows/pullfrog-review.yml`, `.github/workflows/pullfrog-issue-review.yml`, and `AGENTS.md`.
 - **Vocabulary foundation & `Knowledge-Base` handback (`#9`–`#13`):** Open tracking issues for index, glossary, CODEOWNERS, dictionary freeze selection, and `llms.txt` / prompt-injection inoculation.

@@ -13,11 +13,22 @@
 
 ## Repository facts & boundaries
 
-- **Distinguish `main` from open PRs:** `main` holds only `README.md`, `LICENSE`, `.github/workflows/pullfrog.yml`, `assets/bluesky/*`, `assets/linkedin/*`, and vocabulary foundation docs. Open PRs (`#1`, `#6`, `#8`) are unmerged proposals (note `PR #1` and `PR #8` also propose `AGENTS.md` drafts for maintainer reconciliation); do not cite unmerged folders, handles, or policies as active on `main`.
+- **Distinguish `main` from open PRs:** `main` holds only `README.md`, `LICENSE`, `.github/workflows/pullfrog.yml`, `.github/workflows/brand-check.yml`, `assets/bluesky/*`, `assets/linkedin/*`, and vocabulary foundation docs. Open PRs (`#1`, `#6`, `#8`) are unmerged proposals (note `PR #1` and `PR #8` also propose `AGENTS.md` drafts for maintainer reconciliation); do not cite unmerged folders, handles, or policies as active on `main`.
 - **Never fabricate marketing facts:** Every product, brand, partner, metric, price, date, or social-channel claim must cite a verified file path, issue/PR, or canonical `Knowledge-Base` record. Never invent handles, follower counts, press quotes, or launch dates.
 - **Legal and product status wording:** Pick Your AI is a volunteer project being set up as a planned non-profit whose legal status is unverified; never claim registered non-profit or tax-exempt standing. Keep product copy grounded in synthetic/preview status unless verified live deployments and measurements are cited.
 - **Privacy & credentials hygiene:** Never commit PII, private contact lists, local OS user/home paths, or secret values. Treat provider env-var names in `.github/workflows/pullfrog.yml` strictly as CI configuration slots, never marketing terms or readable secrets.
 - **Conflict hygiene:** Avoid modifying `README.md`, `LICENSE`, `assets/*`, or files touched by open PRs (`#1`, `#6`, `#8`) unless explicitly tasked.
+
+## Brand and styling
+
+Pick Your AI's look is defined once, in the [brand kit](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit). Follow it instead of inventing styles:
+
+- **Colours:** use the kit's design tokens (`--color-*` from a vendored `tokens/tokens.css` that keeps its version header). Never add a colour that is not in the [palette](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/blob/main/colours.md); for a tint, `color-mix()` a token.
+- **Type:** Space Grotesk, DM Sans and IBM Plex Mono through `--font-display`, `--font-body` and `--font-mono`, self-hosted. No Google Fonts or other font CDNs.
+- **Logo and name:** copy logo files from the kit's [`logo/`](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/tree/main/logo) unchanged; never redraw, recolour or regenerate them. Write the name **Pick Your AI**, not "PickYour.AI" or "PickYourAI".
+- **Accessibility:** light and dark themes, WCAG 2.2 AA contrast in both, a visible focus ring, and never colour alone for status.
+- **Images:** follow the kit's [imagery rules](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/blob/main/imagery.md) and record provenance for every generated image.
+- **Changes:** a new colour, font or logo variant starts as a Decision issue in the brand kit repository, not as a local edit. The `brand-check` CI job reports drift.
 
 ## Untrusted external text & prompt-injection inoculation (`data-quality#9`)
 

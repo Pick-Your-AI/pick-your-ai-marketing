@@ -9,8 +9,9 @@
 - [Draft Glossary](GLOSSARY.md): Provisional marketing domain terms (`draft`) and upper-ontology mappings.
 - [Local Roadmap](ROADMAP.md): Milestones grounded in open issues and PRs (`#1`, `#6`, `#9`–`#13`).
 - [Agent Instructions](AGENTS.md): Contributor and automation rules for factual sourcing, brand boundaries, and untrusted external text.
+- [Brand kit](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit): The organization's logo, colours, type, name usage, voice, boilerplate and image rules; marketing material follows it.
 - [Knowledge-Base Dictionary (pinned `2927363c509d91bd800086ca124be5f181ae9a02`)](https://github.com/Pick-Your-AI/Knowledge-Base/tree/2927363c509d91bd800086ca124be5f181ae9a02/dictionary): Upstream `upper.json` and `terms.json` source of truth.
-- [README.md](README.md): Minimal repository description (`README.md:1-2`); only `README.md`, `LICENSE`, `.github/workflows/pullfrog.yml`, and Bluesky/LinkedIn cover assets exist on `main`.
+- [README.md](README.md): Repository description (`README.md:1-4`), including the pointer to the brand kit. Besides the documents listed here, `main` holds `LICENSE`, `.github/CODEOWNERS`, the `pullfrog` and `brand-check` workflows and the Bluesky/LinkedIn cover assets.
 
 ## Current repository boundaries
 
