@@ -1,5 +1,7 @@
 # Glossary — `pick-your-ai-marketing`
 
+**Branded copies:** [PDF, Word and web page](https://github.com/Pick-Your-AI/Knowledge-Base/tree/main/documents/glossaries/marketing)
+
 > **Status: `draft`** (marketing domain terms are provisional and un-frozen; `README.md:1-2`, `assets/bluesky/cover.svg`, and `assets/linkedin/cover.svg` are the verified domain sources on `main`).
 > Mapped against `Pick-Your-AI/Knowledge-Base` pinned commit `2927363c509d91bd800086ca124be5f181ae9a02` (`dictionary/upper.json` and `dictionary/terms.json`).
 

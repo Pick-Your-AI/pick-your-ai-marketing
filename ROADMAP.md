@@ -1,5 +1,7 @@
 # Roadmap — `pick-your-ai-marketing`
 
+**Branded copies:** [PDF, Word and web page](https://github.com/Pick-Your-AI/Knowledge-Base/tree/main/documents/roadmaps/marketing)
+
 > Local milestones grounded in open issues and pull requests (`#1`, `#6`, `#9`–`#13`).
 > Consolidated into `Pick-Your-AI/Knowledge-Base` (`Knowledge-Base#10`). Listing a milestone does not imply unmerged PR acceptance, live social accounts, or confirmed nonprofit registration.
 
