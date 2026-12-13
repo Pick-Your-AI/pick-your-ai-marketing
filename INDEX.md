@@ -9,11 +9,11 @@
 | [README.md](README.md) | Repository title (`Pick Your AI` / `pick-your-ai-marketing`) and scope line (`README.md:2`): brand kit, social media, public relations, content, campaigns, community, and events. |
 | [LICENSE](LICENSE) | MIT License (`Copyright (c) 2026 Pick Your AI`). |
 | [.github/workflows/pullfrog.yml](.github/workflows/pullfrog.yml) | Manual `workflow_dispatch` Pullfrog agent runner (`pullfrog/pullfrog@v0`, `contents: read`, `id-token: write`) taking caller `prompt` and `name` inputs and listing provider API key / hosted endpoint env-var slots. |
-| [assets/bluesky/cover.svg](assets/bluesky/cover.svg) | Vector Bluesky cover (`1500x500`) carrying `<title>Pick Your AI</title>`, `<desc>` copy, `"Build a compatible AI stack, part by part."` tagline, and teal palette hex colors (`#0f766e`, `#042f2e`, `#fbbf24`, `#fff`). |
+| [assets/bluesky/cover.svg](assets/bluesky/cover.svg) | Vector Bluesky cover (`1500x500`) carrying `<title>Pick Your AI</title>`, `<desc>` copy, `"Build a compatible AI stack, part by part."` tagline as DM Sans outlines, the brand kit's unmodified `lockup-horizontal-on-light.svg`, and kit palette hex colors (`#0f766e`, `#ffffff`, `#fbbf24`, `#12302e`, `#13775e`). |
 | [assets/bluesky/cover.jpg](assets/bluesky/cover.jpg) | Rasterized Bluesky cover render derived from `assets/bluesky/cover.svg`. |
 | [assets/bluesky/previews/360.png](assets/bluesky/previews/360.png) | Bluesky avatar/crop clearance preview rendered at `360px` width. |
 | [assets/bluesky/previews/600.png](assets/bluesky/previews/600.png) | Bluesky avatar/crop clearance preview rendered at `600px` width. |
-| [assets/linkedin/cover.svg](assets/linkedin/cover.svg) | Vector LinkedIn cover (`1512x256`) carrying `<title>Pick Your AI</title>`, `<desc>` copy (`wordmark`, `modular components`), `"Build a compatible AI stack, part by part."` tagline, and teal palette hex colors (`#0f766e`, `#f0fdfa`, `#5eead4`, `#fbbf24`, `#fff`). |
+| [assets/linkedin/cover.svg](assets/linkedin/cover.svg) | Vector LinkedIn cover (`1512x256`) carrying `<title>Pick Your AI</title>`, `<desc>` copy (`wordmark`, `modular components`), `"Build a compatible AI stack, part by part."` tagline as DM Sans outlines, the brand kit's unmodified `lockup-horizontal-on-dark.svg`, and kit palette hex colors (`#0f766e`, `#ffffff`, `#fbbf24`, `#eaf2f3`, `#69e5bd`). |
 | [assets/linkedin/cover.png](assets/linkedin/cover.png) | Rasterized LinkedIn cover render derived from `assets/linkedin/cover.svg`. |
 | [assets/linkedin/previews/375.png](assets/linkedin/previews/375.png) | LinkedIn avatar/crop clearance preview rendered at `375px` width. |
 | [assets/linkedin/previews/941.png](assets/linkedin/previews/941.png) | LinkedIn avatar/crop clearance preview rendered at `941px` width. |
