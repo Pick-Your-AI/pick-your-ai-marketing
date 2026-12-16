@@ -2,7 +2,7 @@
 
 **Branded copies:** [PDF, Word and web page](https://github.com/Pick-Your-AI/Knowledge-Base/tree/main/documents/glossaries/marketing)
 
-> **Status: `draft`** (marketing domain terms are provisional and un-frozen; `README.md:1-2`, `assets/bluesky/cover.svg`, and `assets/linkedin/cover.svg` are the verified domain sources on `main`).
+> **Status: `draft`** (marketing domain terms are provisional and un-frozen; `README.md:1-4`, `assets/bluesky/cover.svg`, and `assets/linkedin/cover.svg` are the verified domain sources on `main`).
 > Mapped against `Pick-Your-AI/Knowledge-Base` pinned commit `2927363c509d91bd800086ca124be5f181ae9a02` (`dictionary/upper.json` and `dictionary/terms.json`).
 
 ## Core marketing domain terms (`draft`)
@@ -11,7 +11,7 @@ All concepts below are grounded in [README.md](README.md), [assets/bluesky/cover
 
 | Term ID | Label | Upper class | Status | Operational definition | Source cite | Not to confuse with |
 |---|---|---|---|---|---|---|
-| `term.marketing.brand_kit` | brand kit | `upper.Artifact` | `draft` | Versioned collection of Pick Your AI brand identity assets—wordmark, logo mark, palette hex tokens, and cover templates—governed for consistent public use across channels. | `README.md:2` | `term.marketing.platform_cover` |
+| `term.marketing.brand_kit` | brand kit | `upper.Artifact` | `draft` | Versioned collection of Pick Your AI brand identity rules and assets (logo and wordmark files, palette tokens, type, voice, name usage, boilerplate and image rules), kept in its own repository, [pick-your-ai-brand-kit](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit). Marketing material follows it and links to it rather than keeping a copy here. | `README.md:2-4` | `term.marketing.platform_cover` |
 | `term.marketing.social_media` | social media | `upper.Activity` | `draft` | Outbound and inbound communication workstream conducted across external social network channels such as Bluesky and LinkedIn. | `README.md:2` | `term.marketing.platform_channel`, `term.marketing.marketing_campaign` |
 | `term.marketing.public_relations` | public relations | `upper.Activity` | `draft` | Press kit, fact sheet, embargo, and inbound media coordination workstream governed by primary-source citations and explicit spokesperson approvals. | `README.md:2` | `term.marketing.community_outreach` |
 | `term.marketing.marketing_content` | marketing content | `upper.Document` | `draft` | Authored editorial artifacts—blog posts, newsletters, changelogs, and social copy—published for external audiences without fabricating unverified claims. | `README.md:2` | `term.marketing.brand_tagline` |

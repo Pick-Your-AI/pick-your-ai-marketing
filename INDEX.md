@@ -6,7 +6,7 @@
 
 | Path | Role & vocabulary scope |
 |---|---|
-| [README.md](README.md) | Repository title (`Pick Your AI` / `pick-your-ai-marketing`) and scope line (`README.md:2`): brand kit, social media, public relations, content, campaigns, community, and events. |
+| [README.md](README.md) | Repository title (`Pick Your AI` / `pick-your-ai-marketing`), scope line (`README.md:2`): social media, public relations, content, campaigns, community, and events, following the brand kit; and the pointer to the brand kit's own repository (`README.md:4`). |
 | [LICENSE](LICENSE) | MIT License (`Copyright (c) 2026 Pick Your AI`). |
 | [.github/workflows/pullfrog.yml](.github/workflows/pullfrog.yml) | Manual `workflow_dispatch` Pullfrog agent runner (`pullfrog/pullfrog@v0`, `contents: read`, `id-token: write`) taking caller `prompt` and `name` inputs and listing provider API key / hosted endpoint env-var slots. |
 | [assets/bluesky/cover.svg](assets/bluesky/cover.svg) | Vector Bluesky cover (`1500x500`) carrying `<title>Pick Your AI</title>`, `<desc>` copy, `"Build a compatible AI stack, part by part."` tagline as DM Sans outlines, the brand kit's unmodified `lockup-horizontal-on-light.svg`, and kit palette hex colors (`#0f766e`, `#ffffff`, `#fbbf24`, `#12302e`, `#13775e`). |
