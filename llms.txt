@@ -1,7 +1,7 @@
 # Pick Your AI — Marketing (`pick-your-ai-marketing`)
 
 > Static repository entry point for AI readers (`#13`, `Pick-Your-AI/pick-your-ai-data-quality#9`).
-> Scope on `main` (`README.md:2`): Marketing for Pick Your AI: brand kit, social media, public relations, content, campaigns, community and events.
+> Scope on `main` (`README.md:2`): Marketing for Pick Your AI: social media, public relations, content, campaigns, community and events, following the Pick Your AI brand kit. The brand kit itself lives in its own repository (`README.md:4`).
 
 ## Authoritative references
 

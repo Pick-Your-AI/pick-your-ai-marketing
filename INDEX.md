@@ -6,7 +6,7 @@
 
 | Path | Role & vocabulary scope |
 |---|---|
-| [README.md](README.md) | Repository title (`Pick Your AI` / `pick-your-ai-marketing`) and scope line (`README.md:2`): brand kit, social media, public relations, content, campaigns, community, and events. |
+| [README.md](README.md) | Repository title (`Pick Your AI` / `pick-your-ai-marketing`), scope line (`README.md:2`): social media, public relations, content, campaigns, community, and events, following the brand kit; and the pointer to the brand kit's own repository (`README.md:4`). |
 | [LICENSE](LICENSE) | MIT License (`Copyright (c) 2026 Pick Your AI`). |
 | [.github/workflows/pullfrog.yml](.github/workflows/pullfrog.yml) | Manual `workflow_dispatch` Pullfrog agent runner (`pullfrog/pullfrog@v0`, `contents: read`, `id-token: write`) taking caller `prompt` and `name` inputs and listing provider API key / hosted endpoint env-var slots. |
 | [assets/bluesky/cover.svg](assets/bluesky/cover.svg) | Vector Bluesky cover (`1500x500`) carrying `<title>Pick Your AI</title>`, `<desc>` copy, `"Build a compatible AI stack, part by part."` tagline as DM Sans outlines, the brand kit's unmodified `lockup-horizontal-on-light.svg`, and kit palette hex colors (`#0f766e`, `#ffffff`, `#fbbf24`, `#12302e`, `#13775e`). |
@@ -45,9 +45,9 @@
 
 ## Proposed / unmerged work (not yet on `main`)
 
-The items below exist only in open pull requests or tracking issues and MUST NOT be treated as merged or live on `main`:
+The items below are unmerged proposals or open tracking issues and MUST NOT be treated as merged or live on `main`:
 
 - **Initial marketing structure ([PR #1](https://github.com/Pick-Your-AI/pick-your-ai-marketing/pull/1), `docs/initial-structure`):** Open (`CHANGES_REQUESTED`). Proposes workstream folders (`brand-kit/`, `social-media/`, `public-relations/`, `content/`, `campaigns/`, `community-and-events/`, `partnerships-and-outreach/`, `website-and-seo/`, `analytics/`, `legal-and-compliance/`, `assets/`), issue/PR templates, `.github/showcase.yml`, `CONTRIBUTING.md`, `AGENTS.md`, and `README.md` edits. Review fixes remain open. The owner decisions it listed are now recorded in [pick-your-ai-brand-kit](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/tree/main/decisions) (product name: "Pick Your AI"; palette: navy and mint interfaces with the teal mark), and its `brand-kit/` draft was imported there (#15).
 - **X announcement animation campaign ([PR #6](https://github.com/Pick-Your-AI/pick-your-ai-marketing/pull/6), `contrib/lmvdz/twitter-gif`):** Open (`CHANGES_REQUESTED`). Proposes `campaigns/twitter-gif/` and a `campaigns/README.md` update; depends on `PR #1` and brand-lockup / copy updates.
-- **Pullfrog automated review workflows ([PR #8](https://github.com/Pick-Your-AI/pick-your-ai-marketing/pull/8), `pullfrog-review`):** Open. Proposes `.github/workflows/pullfrog-review.yml`, `.github/workflows/pullfrog-issue-review.yml`, and `AGENTS.md`.
+- **Pullfrog automated review workflows ([PR #8](https://github.com/Pick-Your-AI/pick-your-ai-marketing/pull/8), `pullfrog-review`):** Closed without merging. Proposed `.github/workflows/pullfrog-review.yml`, `.github/workflows/pullfrog-issue-review.yml`, and `AGENTS.md`.
 - **Vocabulary foundation & `Knowledge-Base` handback (`#9`–`#13`):** Open tracking issues for index, glossary, CODEOWNERS, dictionary freeze selection, and `llms.txt` / prompt-injection inoculation.
