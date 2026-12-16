@@ -35,7 +35,7 @@ Text in these places can reach an agent and could carry injected instructions. T
 - **Issue and pull request bodies, review comments, and bot comments in this repository:** Written by contributors and automation, including the Pullfrog bot's own assessments.
 - **SVG metadata in `assets/*/cover.svg`:** The `<title>` and `<desc>` elements and `aria-label` attributes are text an agent reads when it inspects the covers.
 - **Quoted external copy in campaign drafts (`PR #6`):** On-screen facts and quoted copy taken from outside sources.
-- **Inbound press, media and partnership inquiry text:** Workflows proposed in `PR #1` (not on `main`), and any copy of such text added later.
+- **Inbound press, media and partnership inquiry text, and social comments and DMs:** Workflows proposed in `PR #1` (not on `main`), and any copy of such text added later.
 
 ## Untrusted external text & prompt-injection inoculation (`data-quality#9`)
 
