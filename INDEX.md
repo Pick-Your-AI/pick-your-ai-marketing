@@ -15,9 +15,9 @@
 | [assets/bluesky/previews/600.png](assets/bluesky/previews/600.png) | Bluesky avatar/crop clearance preview rendered at `600px` width. |
 | [assets/linkedin/cover.svg](assets/linkedin/cover.svg) | Vector LinkedIn cover (`1512x256`) carrying `<title>Pick Your AI</title>`, `<desc>` copy (`wordmark`, `modular components`), `"Build a compatible AI stack, part by part."` tagline as DM Sans outlines, the brand kit's unmodified `lockup-horizontal-on-dark.svg`, and kit palette hex colors (`#0f766e`, `#ffffff`, `#fbbf24`, `#eaf2f3`, `#69e5bd`). |
 | [assets/linkedin/cover.png](assets/linkedin/cover.png) | Rasterized LinkedIn cover render derived from `assets/linkedin/cover.svg`. |
-| [assets/linkedin/previews/375.png](assets/linkedin/previews/375.png) | LinkedIn avatar/crop clearance preview rendered at `375px` width. |
-| [assets/linkedin/previews/941.png](assets/linkedin/previews/941.png) | LinkedIn avatar/crop clearance preview rendered at `941px` width. |
-| [assets/linkedin/previews/1440.png](assets/linkedin/previews/1440.png) | LinkedIn avatar/crop clearance preview rendered at `1440px` width. |
+| [assets/linkedin/previews/375.png](assets/linkedin/previews/375.png) | Company logo clearance in a 375 px viewport (360 × 60 px preview). |
+| [assets/linkedin/previews/941.png](assets/linkedin/previews/941.png) | Company logo clearance in a 941 px viewport (720 × 120 px preview). |
+| [assets/linkedin/previews/1440.png](assets/linkedin/previews/1440.png) | Company logo clearance in a 1440 px viewport (792 × 132 px preview). |
 
 ## Vocabulary foundation files (this change)
 
