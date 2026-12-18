@@ -1,0 +1,139 @@
+{
+ "evidence": {
+  "config_sha256": "300b5450ece5975a6c6b35a7550fd3e8921fad5cd5d31a727fdd69af2f4db4e1",
+  "inputs": {
+   "description": "Marketing for Pick Your AI: brand kit, social media, public relations, content, campaigns, community and events.",
+   "icon_sha256": "d485974308574b1ee1aec352e5a62d275b6fac53640ff4797b679f5d99a568e2",
+   "language": null,
+   "license": "MIT",
+   "override_sha256": "1235d74ff0e23d3800aa7f827ecd825a60158f03048f44375b56f138d1a9100d",
+   "owner": "Pick-Your-AI",
+   "repo": "pick-your-ai-marketing",
+   "topics": [],
+   "type": "workspace",
+   "visibility": "public"
+  },
+  "missing": [
+   "generation:docs/images/banner.png",
+   "generation:docs/images/card.svg",
+   "staged:README.md",
+   "staged:docs/images/banner.png",
+   "staged:docs/images/card.svg"
+  ],
+  "outputs": {
+   "README.md": {
+    "sha256": "478a35bed235e87a8dbcb3d35f7841e7cf76d02b5b12041c48c411350d518bf5"
+   },
+   "docs/images/banner.png": {
+    "sha256": "8eaf2c1bacc099227f86043093b8d7c8a4dbad5e8ad4829df477cc95a8501dee"
+   },
+   "docs/images/card.svg": {
+    "sha256": "a38427320b8cb5290f3261c70ab9061aae32cb4d8a0abb842eb87aa2a3005c5e"
+   }
+  },
+  "pending_jobs": false,
+  "scope": "recorded-outputs",
+  "version": 1
+ },
+ "outputs": {
+  "README.md": {
+   "bytes": 5674,
+   "fingerprint": "eb198ef8f60266318a00e9bf51996a8db9b8f26fdc0f2099bb5cc4903530a759",
+   "repository_id": 1483008024,
+   "sha256": "478a35bed235e87a8dbcb3d35f7841e7cf76d02b5b12041c48c411350d518bf5",
+   "staged_description": {
+    "live_description_sha256": "ae8146152415bffb1736dc0d6d40451fc2645192e76974f90b6bed065eef7534",
+    "sha256": "a99cd542fc3dc25de1defb545f1002dd32712959ef8b454c000ea26260eebb62",
+    "text": "Coordinate Pick Your AI social covers, campaigns, and outreach docs aligned with the Pick Your AI brand kit."
+   },
+   "tagline_sha256": "b06dcd0d5e8926edd9bcbcf1f8bf62213aa54bdc862a36ffd1da063fb120a155"
+  },
+  "banner.png": {
+   "bytes": 98816,
+   "chips": [
+    {
+     "box": [
+      520,
+      240.8,
+      115.4,
+      38
+     ],
+     "kind": "key",
+     "source": "override",
+     "text": "Brand Kit"
+    },
+    {
+     "box": [
+      647.4,
+      240.8,
+      138.1,
+      38
+     ],
+     "kind": "attr",
+     "source": "override",
+     "text": "SVG Covers"
+    },
+    {
+     "box": [
+      797.5,
+      240.8,
+      118.3,
+      38
+     ],
+     "kind": "attr",
+     "source": "override",
+     "text": "Outreach"
+    }
+   ],
+   "fingerprint": "e66fd9e0ef1549d09dac822a2faec7c333779981e0048d668e7dd0f77d4b9dcb",
+   "icon_source": "repo",
+   "px": [
+    2560,
+    720
+   ],
+   "repository_id": 1483008024,
+   "scale": 2,
+   "sha256": "8eaf2c1bacc099227f86043093b8d7c8a4dbad5e8ad4829df477cc95a8501dee",
+   "staged_description": {
+    "live_description_sha256": "ae8146152415bffb1736dc0d6d40451fc2645192e76974f90b6bed065eef7534",
+    "sha256": "a99cd542fc3dc25de1defb545f1002dd32712959ef8b454c000ea26260eebb62",
+    "text": "Coordinate Pick Your AI social covers, campaigns, and outreach docs aligned with the Pick Your AI brand kit."
+   }
+  },
+  "card.svg": {
+   "bytes": 28414,
+   "fingerprint": "e66fd9e0ef1549d09dac822a2faec7c333779981e0048d668e7dd0f77d4b9dcb",
+   "repository_id": 1483008024,
+   "sha256": "a38427320b8cb5290f3261c70ab9061aae32cb4d8a0abb842eb87aa2a3005c5e",
+   "staged_description": {
+    "live_description_sha256": "ae8146152415bffb1736dc0d6d40451fc2645192e76974f90b6bed065eef7534",
+    "sha256": "a99cd542fc3dc25de1defb545f1002dd32712959ef8b454c000ea26260eebb62",
+    "text": "Coordinate Pick Your AI social covers, campaigns, and outreach docs aligned with the Pick Your AI brand kit."
+   }
+  }
+ },
+ "provenance": {
+  "fingerprint": "eb198ef8f60266318a00e9bf51996a8db9b8f26fdc0f2099bb5cc4903530a759",
+  "first_run_at": "2026-12-18T02:10:42Z",
+  "last_changed_at": "2026-12-18T02:10:42Z",
+  "last_run_at": "2026-12-18T02:10:42Z",
+  "publisher": "CompleteTech LLC",
+  "run_count": 1,
+  "skill": "github-showcase-skill",
+  "skill_url": "https://github.com/CompleteTech-Skills/github-showcase-skill",
+  "skill_version": "1.0.0",
+  "standard": "ct-std-v1",
+  "surfaces": [
+   "README.md",
+   "docs/images/banner.png",
+   "docs/images/card.svg"
+  ],
+  "target": {
+   "id": "Pick-Your-AI/pick-your-ai-marketing",
+   "kind": "repo"
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}
