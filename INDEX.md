@@ -1,12 +1,13 @@
 # Repository Index — `pick-your-ai-marketing`
 
-> Inventory of verified files on `main` and the local vocabulary foundation introduced for review (`#9`–`#13`). An index points to where definitions and rules live; it does not define domain terms itself.
+> Use this index to find the files on `main`. The last section lists proposals that are still under review or closed without merging.
 
-## Verified files on `main` (commit `35ca71c2006d4f1a1d2443bc61d8d14880c9ed47`)
+## Repository and social covers
 
 | Path | Role & vocabulary scope |
 |---|---|
-| [README.md](README.md) | Repository title (`Pick Your AI` / `pick-your-ai-marketing`), scope line (`README.md:2`): social media, public relations, content, campaigns, community, and events, following the brand kit; and the pointer to the brand kit's own repository (`README.md:4`). |
+| [README.md](README.md) | The [About section](README.md#about) explains the marketing scope and links to the brand kit. |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Branch, review and submission guidance. |
 | [LICENSE](LICENSE) | MIT License (`Copyright (c) 2026 Pick Your AI`). |
 | [.github/workflows/pullfrog.yml](.github/workflows/pullfrog.yml) | Manual `workflow_dispatch` Pullfrog agent runner (`pullfrog/pullfrog@v0`, `contents: read`, `id-token: write`) taking caller `prompt` and `name` inputs and listing provider API key / hosted endpoint env-var slots. |
 | [assets/bluesky/cover.svg](assets/bluesky/cover.svg) | Vector Bluesky cover (`1500x500`) carrying `<title>Pick Your AI</title>`, `<desc>` copy, `"Build a compatible AI stack, part by part."` tagline as DM Sans outlines, the brand kit's unmodified `lockup-horizontal-on-light.svg`, and kit palette hex colors (`#0f766e`, `#ffffff`, `#fbbf24`, `#12302e`, `#13775e`). |
@@ -19,7 +20,20 @@
 | [assets/linkedin/previews/941.png](assets/linkedin/previews/941.png) | Company logo clearance in a 941 px viewport (720 × 120 px preview). |
 | [assets/linkedin/previews/1440.png](assets/linkedin/previews/1440.png) | Company logo clearance in a 1440 px viewport (792 × 132 px preview). |
 
-## Vocabulary foundation files (this change)
+## Repository artwork
+
+| Use | File | Size |
+|---|---|---|
+| Social preview for a repository link | [assets/social-preview.png](assets/social-preview.png) | 1280 × 640 px |
+| README banner | [docs/images/banner.png](docs/images/banner.png) | 2560 × 720 px |
+| Repository card | [docs/images/card.svg](docs/images/card.svg) | 400 × 160 px |
+| Source icon for all three images | [assets/icon.png](assets/icon.png) | 1024 × 1024 px |
+
+[assets/PROMPTS.md](assets/PROMPTS.md) records the icon’s source, alt text and checksum.
+[.github/showcase.yml](.github/showcase.yml) supplies the banner and card text.
+[docs/images/.showcase.json](docs/images/.showcase.json) records the generated files and their checksums.
+
+## Vocabulary and review
 
 | Path | Role & vocabulary scope |
 |---|---|
