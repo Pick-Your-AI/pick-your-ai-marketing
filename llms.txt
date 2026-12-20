@@ -1,7 +1,7 @@
 # Pick Your AI — Marketing (`pick-your-ai-marketing`)
 
 > Static repository entry point for AI readers (`#13`, `Pick-Your-AI/pick-your-ai-data-quality#9`).
-> Scope on `main` (`README.md:2`): Marketing for Pick Your AI: social media, public relations, content, campaigns, community and events, following the Pick Your AI brand kit. The brand kit itself lives in its own repository (`README.md:4`).
+> [Marketing scope](README.md#about) covers social media, public relations, content, campaigns, community and events. The [brand kit](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit) lives in its own repository.
 
 ## Authoritative references
 
@@ -12,7 +12,9 @@
 - [Brand kit](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit): The organization's logo, colours, type, name usage, voice, boilerplate and image rules; marketing material follows it.
 - [Knowledge-Base dictionary (pinned `2927363c509d91bd800086ca124be5f181ae9a02`)](https://github.com/Pick-Your-AI/pick-your-ai-knowledge-base/tree/2927363c509d91bd800086ca124be5f181ae9a02/dictionary): Upstream `upper.json` and `terms.json`, the source of truth for what a term ID means. The dictionary is still a draft (`0.1.0-draft`) and no marketing terms are frozen yet; choosing them is tracked in `#12`. Until then, treat every `term.marketing.*` ID as draft.
 - [Knowledge-Base handback (`vocab/pick-your-ai-marketing.yaml`)](https://github.com/Pick-Your-AI/pick-your-ai-knowledge-base/blob/main/vocab/pick-your-ai-marketing.yaml): This repository's index, draft terms, roadmap, and `llms:` / `agents_md:` answers as recorded in Knowledge-Base.
-- [README.md](README.md): Repository description (`README.md:1-4`), including the pointer to the brand kit. Besides the documents listed here, `main` holds `LICENSE`, `.github/CODEOWNERS`, the `pullfrog` and `brand-check` workflows and the Bluesky/LinkedIn cover assets.
+- [README.md](README.md): Cover sizes, crop previews and links to the brand rules.
+- [Repository artwork](INDEX.md#repository-artwork): Social preview, README banner, repository card and the source icon with its provenance.
+- [CONTRIBUTING.md](CONTRIBUTING.md): Branch and review instructions.
 
 ## Current repository boundaries
 
