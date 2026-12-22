@@ -20,4 +20,4 @@ Rules to apply then (general guidance, not legal advice; check current regulator
 
 ## Related
 
-[Outreach plan](../partnerships-and-outreach/README.md), [voice and tone](../brand-kit/voice-and-tone.md).
+[Outreach plan](../partnerships-and-outreach/README.md), [voice and tone](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/blob/main/voice-and-tone.md).

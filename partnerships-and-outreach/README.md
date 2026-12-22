@@ -15,14 +15,14 @@ Pull request [Pick-Your-AI/pick-your-ai-research#539](https://github.com/Pick-Yo
 Summary of the plan (source: `docs/outreach/README.md` in that PR):
 
 1. **Status wording.** Keep "a volunteer project; we are setting it up as a non-profit". Legal status is unverified; do not call the project a registered non-profit or charity.
-2. **Mail authentication first.** On 2026-12-04 (date as stated in that document) `pickyour.ai` had MX and DMARC records (`p=quarantine`) but no SPF record, and no DKIM key was found on common selectors. Add SPF and DKIM, then send test mails to a Gmail and an Outlook address and check for `spf=pass` and `dkim=pass` before sending anything. Do not re-check these facts from memory; re-verify DNS before relying on them.
+2. **Mail authentication verified.** Per `docs/outreach/README.md` in `pick-your-ai-research` PR #539, SPF, iprev, DKIM (`d=pickyour.ai`), and DMARC (`p=quarantine`) passed verification on 2026-12-05, and initial outreach has started going out under the staged plan. Re-verify DNS/authentication if the mail host changes.
 3. **Staged sending.** Start with the warm contacts who publish data under CC BY, then the API programmes, then system builders at 2–3 a day, each written individually. Never BCC, never mail-merge, no same text to several companies on the same day.
 4. **Plain text** with no tracking pixels, link shorteners or attachments; one link, to the GitHub org.
 5. **Follow-ups.** At most one, after 10 working days. Stop if someone says no.
 6. **Promise nothing** beyond attribution, a link back and a demo call: no affiliate deals, payments, logos or launch dates.
 7. **Record keeping.** Mark each file `sent YYYY-MM-DD by <name>`, and record replies and licence terms in that folder.
 
-The sender of those drafts is lars@pickyour.ai.
+The sender mailbox for those outreach drafts is documented in `docs/outreach/README.md` in `pick-your-ai-research` PR #539. For public press or partnership contact in this repository, use `{PRESS_CONTACT}` or the [press inquiry form](https://github.com/Pick-Your-AI/pick-your-ai-marketing/issues/new?template=press-inquiry.yml) until a `press@` alias exists.
 
 ## What marketing must not do here
 

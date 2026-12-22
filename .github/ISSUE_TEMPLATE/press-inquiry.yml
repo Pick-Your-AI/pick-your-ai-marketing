@@ -1,5 +1,5 @@
 name: Press inquiry (internal log)
-description: Log an inbound press or media request so it can be handled under the press policy. Journalists should email the interim contact in the press kit instead.
+description: Log an inbound press or media request so it can be handled under the press policy. See the press kit for the public contact channel.
 title: "[Press] "
 labels: []
 body:

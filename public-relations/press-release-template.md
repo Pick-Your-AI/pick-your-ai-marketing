@@ -17,12 +17,12 @@ FOR RELEASE: {RELEASE_DATE_OR "Immediately"}      EMBARGO: {NONE | UNTIL DATE AN
 "{QUOTE}," said {SPOKESPERSON_GITHUB_LOGIN_OR_APPROVED_NAME}, {ROLE}.   [Only with the speaker's written approval of the exact words.]
 
 About Pick Your AI
-{50_WORD_BOILERPLATE from brand-kit/boilerplate.md}
+{50_WORD_BOILERPLATE from pick-your-ai-brand-kit/boilerplate.md}
 
 Links
 Website: https://pickyour.ai
 Press kit: {PRESS_KIT_URL}
-Contact: {PRESS_CONTACT} (interim: lars@pickyour.ai, until a press@ alias exists)
+Contact: {PRESS_CONTACT} or the press inquiry form (https://github.com/Pick-Your-AI/pick-your-ai-marketing/issues/new?template=press-inquiry.yml), until a press@ alias exists
 
 ###
 ```

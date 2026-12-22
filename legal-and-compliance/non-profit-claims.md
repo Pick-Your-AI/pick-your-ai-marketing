@@ -13,6 +13,6 @@
 
 ## When this changes
 
-Only an owner decision, with documentary evidence of the legal status (registration reference or equivalent, held by the owners and linked here once it can be published), may relax this rule. Then update [brand-kit boilerplate](../brand-kit/boilerplate.md), the [fact sheet](../public-relations/press-kit/fact-sheet.md) and every template that uses the wording.
+Only an owner decision, with documentary evidence of the legal status (registration reference or equivalent, held by the owners and linked here once it can be published), may relax this rule. Then update [pick-your-ai-brand-kit/boilerplate.md](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/blob/main/boilerplate.md), the [fact sheet](../public-relations/press-kit/fact-sheet.md) and every template that uses the wording.
 
 Donation pages and fundraising wording: not defined yet; see [pick-your-ai-sustainability](https://github.com/Pick-Your-AI/pick-your-ai-sustainability).

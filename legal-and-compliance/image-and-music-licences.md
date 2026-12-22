@@ -6,7 +6,8 @@ Every image, icon, font, photo, video clip, sound and piece of music in publishe
 
 ## What is known
 
-- The logo and illustration assets in [brand-kit/logo](../brand-kit/logo/README.md) come from the `.github` repository. Their generation provenance (tool, model, date) is recorded upstream in `.github` `assets/PROMPTS.md`; the licence applying to those illustrations was not stated in the files read. Treat as **to define** until the owners confirm.
+- Canonical logo files live in [pick-your-ai-brand-kit/logo/](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/tree/main/logo). The kit's MIT licence covers its code, documentation, and design tokens, while **the Pick Your AI name, the mark, and the lockups are excluded from MIT** and governed by the kit's [logo usage rules](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/blob/main/logo/README.md#use-of-the-name-and-logo) and [decision 0002](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/blob/main/decisions/0002-logo-and-name.md).
+- Social covers and showcase artwork stored in this repository (`assets/bluesky/*`, `assets/linkedin/*`, `assets/icon.png`, `assets/social-preview.png`) are inventoried with their sources, provenance, and licences in [assets/README.md](../assets/README.md) and [assets/PROMPTS.md](../assets/PROMPTS.md).
 - The website fonts (Space Grotesk, DM Sans, IBM Plex Mono) are under the SIL Open Font License 1.1 (`pick-your-ai-website` `src/styles/fonts.css`, header comment).
 - The website's image provenance is in `docs/ASSETS.md` in the website repository.
 - Music: none is used or licensed. Not defined yet.

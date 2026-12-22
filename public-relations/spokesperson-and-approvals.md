@@ -10,7 +10,7 @@ Who may speak for Pick Your AI is **not defined yet**. Until it is decided by th
 | Backup                        | {BACKUP_LOGIN}               | {TOPICS} | not assigned |
 | Topic expert, on request only | {EXPERT_LOGIN}               | {TOPIC}  | not assigned |
 
-The interim press contact is lars@pickyour.ai (see [inbound-press-handling.md](inbound-press-handling.md)); this does not make that mailbox holder a designated spokesperson for all topics.
+Press requests are routed via `{PRESS_CONTACT}` and the [press inquiry form](https://github.com/Pick-Your-AI/pick-your-ai-marketing/issues/new?template=press-inquiry.yml) until a `press@` alias exists (see [inbound-press-handling.md](inbound-press-handling.md)); handling inbound press does not make anyone a designated spokesperson for all topics.
 
 ## Rules
 

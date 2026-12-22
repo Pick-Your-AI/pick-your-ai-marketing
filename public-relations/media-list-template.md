@@ -10,6 +10,6 @@ This is a template. **Do not commit real journalists' names, email addresses or 
 
 - Pitch only people who cover the topic, and pitch each one individually. No BCC blasts or mail merges.
 - Plain text, no tracking pixels, no attachments for first contact (same rules as the outreach sending plan in [partnerships-and-outreach](../partnerships-and-outreach/README.md)).
-- Do not send until mail authentication is in place (SPF and DKIM; see the sending plan).
+- Verify mail authentication (SPF, DKIM, and DMARC passed in `pick-your-ai-research` #539 on 2026-12-05; re-check if the mail host changes) before sending.
 - One follow-up at most; stop when told no.
 - Honour removal requests immediately.

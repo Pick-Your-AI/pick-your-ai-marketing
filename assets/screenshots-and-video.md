@@ -7,7 +7,7 @@
 - Use a clean browser profile; no personal data, bookmarks, tokens, or other tabs.
 - Use the site's own light or dark theme. Do not edit the screenshot to change what it shows.
 - Alt text for every image.
-- Do not present `.github` illustrations as screenshots ([logo README](../brand-kit/logo/README.md)).
+- Do not present `.github` or brand-kit illustrations as screenshots ([brand-kit logo rules](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/blob/main/logo/README.md) and [imagery rules](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/blob/main/imagery.md)).
 
 ## Video and audio
 

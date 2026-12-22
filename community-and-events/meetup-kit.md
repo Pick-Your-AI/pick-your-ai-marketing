@@ -7,7 +7,7 @@ For a local meetup or a short community talk. Fill in what applies.
 - [ ] Event link, date and place: {EVENT_URL}, {DATE}, {PLACE}
 - [ ] Speaker is named and approved ({SPEAKER_LOGIN})
 - [ ] Talk outline: problem, the seven tiers, what is a preview, how to help (sources in the [fact sheet](../public-relations/press-kit/fact-sheet.md))
-- [ ] Slides use brand-kit colours and fonts; every claim sourced; `est.`/`measured` labelled
+- [ ] Slides use [brand kit](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit) colours and fonts; every claim sourced; `est.`/`measured` labelled
 - [ ] Demo plan with an offline fallback; see [demo-day-script](demo-day-script.md)
 - [ ] Printed or on-screen handout: logo, https://pickyour.ai, GitHub org link, a QR code that we generate ourselves (no third-party tracking QR services)
 - [ ] Anything given away has a licence and an owner

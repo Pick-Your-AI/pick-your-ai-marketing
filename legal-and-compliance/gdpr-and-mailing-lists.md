@@ -4,7 +4,7 @@ General guidance for volunteers, not legal advice. It applies when we handle per
 
 ## Current state
 
-No mailing list exists in the sources checked. Before one is created, an owner decision and the checklist below are needed. The only email address the project is known to use is the interim contact lars@pickyour.ai (`pick-your-ai-research` PR #539, `docs/outreach/README.md`); the outreach drafts are separate one-to-one messages, not a mailing list.
+No mailing list exists in the sources checked. Before one is created, an owner decision and the checklist below are needed. Press inquiries use `{PRESS_CONTACT}` and the [press inquiry form](https://github.com/Pick-Your-AI/pick-your-ai-marketing/issues/new?template=press-inquiry.yml) until a `press@` alias exists; data-outreach drafts (`pick-your-ai-research` PR #539, `docs/outreach/README.md`) are separate one-to-one messages, not a mailing list.
 
 ## Checklist before any mailing list
 

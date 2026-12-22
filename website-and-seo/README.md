@@ -20,4 +20,4 @@ Marketing guidance for the website: messaging, page copy rules, social card spec
 ## Links
 
 - Website: https://pickyour.ai
-- Brand kit: [../brand-kit/](../brand-kit/README.md)
+- Brand kit: [pick-your-ai-brand-kit](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit)

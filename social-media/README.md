@@ -22,6 +22,6 @@ How Pick Your AI uses social channels: which accounts exist, who owns them, how 
 
 ## Links
 
-- Brand and voice: [brand-kit/voice-and-tone.md](../brand-kit/voice-and-tone.md)
+- Brand and voice: [pick-your-ai-brand-kit/voice-and-tone.md](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/blob/main/voice-and-tone.md)
 - UTM links: [analytics/utm-convention.md](../analytics/utm-convention.md)
 - Request a post: [social post request form](https://github.com/Pick-Your-AI/pick-your-ai-marketing/issues/new?template=social-post-request.yml)

@@ -2,29 +2,34 @@
 
 ## What was checked
 
-On 2026-12-03 the following were searched for social-media links or handles: the org profile (`.github` `profile/README.md`, `README.md`), the website `index.html` (only `twitter:card` = `summary_large_image`, which is a meta tag and no handle), the website `README.md`, and the website About page (`src/pages/AboutPage.tsx`). **No social-media account, handle or link was found in any of them.** The only external destinations those files link to are GitHub, `pickyour.ai` and PCPartPicker (as an analogy).
+Reconciled against the organization profile's [Official project links](https://github.com/Pick-Your-AI#official-project-links) (`Pick-Your-AI/.github` `profile/README.md`, verified 2026-12-22).
 
-So every channel below is `not yet created / unknown`. Do not add a handle without a link to evidence that the account exists and belongs to the project.
+- **Published on the org profile:** X, YouTube, LinkedIn, Instagram, Threads, Discord, Bluesky, Hugging Face, and Reddit. Account owners and 2FA owners are not published there and remain placeholders until assigned by owners.
+- **No official link on the org profile:** Mastodon, Hacker News, and Product Hunt are marked `unverified`. Do not add a handle or URL without linking evidence that the account exists and belongs to the project.
+- Account existence is separate from post approvals: every outbound post still requires approval under [approvals.md](approvals.md).
 
 ## Inventory
 
-| Channel      | Status                    | Handle                  | URL          | Owner (public GitHub login) | 2FA owner (public GitHub login) | Verified on |
-| ------------ | ------------------------- | ----------------------- | ------------ | --------------------------- | ------------------------------- | ----------- |
-| X / Twitter  | not yet created / unknown | {HANDLE}                | {URL}        | {OWNER_LOGIN}               | {2FA_OWNER_LOGIN}               | {DATE}      |
-| LinkedIn     | not yet created / unknown | {HANDLE}                | {URL}        | {OWNER_LOGIN}               | {2FA_OWNER_LOGIN}               | {DATE}      |
-| Bluesky      | not yet created / unknown | {HANDLE}                | {URL}        | {OWNER_LOGIN}               | {2FA_OWNER_LOGIN}               | {DATE}      |
-| Mastodon     | not yet created / unknown | {HANDLE_AND_INSTANCE}   | {URL}        | {OWNER_LOGIN}               | {2FA_OWNER_LOGIN}               | {DATE}      |
-| YouTube      | not yet created / unknown | {HANDLE}                | {URL}        | {OWNER_LOGIN}               | {2FA_OWNER_LOGIN}               | {DATE}      |
-| Reddit       | not yet created / unknown | {USERNAME_OR_SUBREDDIT} | {URL}        | {OWNER_LOGIN}               | {2FA_OWNER_LOGIN}               | {DATE}      |
-| Discord      | not yet created / unknown | {SERVER_NAME}           | {INVITE_URL} | {OWNER_LOGIN}               | {2FA_OWNER_LOGIN}               | {DATE}      |
-| Hacker News  | not yet created / unknown | {USERNAME}              | {URL}        | {OWNER_LOGIN}               | {2FA_OWNER_LOGIN}               | {DATE}      |
-| Product Hunt | not yet created / unknown | {MAKER_OR_PRODUCT_PAGE} | {URL}        | {OWNER_LOGIN}               | {2FA_OWNER_LOGIN}               | {DATE}      |
+| Channel      | Status     | Handle / identifier     | URL                                            | Owner (public GitHub login) | 2FA owner (public GitHub login) | Verified on | Source                                            |
+| ------------ | ---------- | ----------------------- | ---------------------------------------------- | --------------------------- | ------------------------------- | ----------- | ------------------------------------------------- |
+| X / Twitter  | active     | `@Pick_Your_AI`         | https://x.com/Pick_Your_AI                     | {OWNER_LOGIN}               | {2FA_OWNER_LOGIN}               | 2026-12-22  | `.github` `profile/README.md`                     |
+| LinkedIn     | active     | `pick-your-ai`          | https://www.linkedin.com/company/pick-your-ai/ | {OWNER_LOGIN}               | {2FA_OWNER_LOGIN}               | 2026-12-22  | `.github` `profile/README.md`                     |
+| Bluesky      | active     | `@pickyour.ai`          | https://bsky.app/profile/pickyour.ai           | {OWNER_LOGIN}               | {2FA_OWNER_LOGIN}               | 2026-12-22  | `.github` `profile/README.md`                     |
+| Instagram    | active     | `@pickyour.ai`          | https://www.instagram.com/pickyour.ai/         | {OWNER_LOGIN}               | {2FA_OWNER_LOGIN}               | 2026-12-22  | `.github` `profile/README.md`                     |
+| Threads      | active     | `@pickyour.ai`          | https://www.threads.com/@pickyour.ai           | {OWNER_LOGIN}               | {2FA_OWNER_LOGIN}               | 2026-12-22  | `.github` `profile/README.md`                     |
+| YouTube      | active     | `@Pick-Your-AI`         | https://www.youtube.com/@Pick-Your-AI          | {OWNER_LOGIN}               | {2FA_OWNER_LOGIN}               | 2026-12-22  | `.github` `profile/README.md`                     |
+| Discord      | active     | `pick-your-ai`          | https://discord.gg/pick-your-ai                | {OWNER_LOGIN}               | {2FA_OWNER_LOGIN}               | 2026-12-22  | `.github` `profile/README.md`                     |
+| Hugging Face | active     | `Pick-Your-AI`          | https://huggingface.co/Pick-Your-AI            | {OWNER_LOGIN}               | {2FA_OWNER_LOGIN}               | 2026-12-22  | `.github` `profile/README.md`                     |
+| Reddit       | active     | `r/PickYourAI`          | https://www.reddit.com/r/PickYourAI/           | {OWNER_LOGIN}               | {2FA_OWNER_LOGIN}               | 2026-12-22  | `.github` `profile/README.md`                     |
+| Mastodon     | unverified | {HANDLE_AND_INSTANCE}   | {URL}                                          | {OWNER_LOGIN}               | {2FA_OWNER_LOGIN}               | 2026-12-22  | No official link on `.github` `profile/README.md` |
+| Hacker News  | unverified | {USERNAME}              | {URL}                                          | {OWNER_LOGIN}               | {2FA_OWNER_LOGIN}               | 2026-12-22  | No official link on `.github` `profile/README.md` |
+| Product Hunt | unverified | {MAKER_OR_PRODUCT_PAGE} | {URL}                                          | {OWNER_LOGIN}               | {2FA_OWNER_LOGIN}               | 2026-12-22  | No official link on `.github` `profile/README.md` |
 
 ## Rules
 
 - The **owner** is accountable for the account's content and is a named person; the **2FA owner** holds the second factor. They should be different people where possible, so one absence does not lock the project out. Whether that is achievable is **to define**.
 - Record here only public GitHub logins, public handles and URLs. Never record passwords, recovery codes, phone numbers or email addresses of individuals.
-- Where the platform allows, the account email should be a project address, not a personal one. No project mailbox other than the interim contact in [public-relations](../public-relations/inbound-press-handling.md) is known; creating more is **to define**.
-- Before creating an account: check the name is free on every channel in the table, check it matches [name-and-usage](../brand-kit/name-and-usage.md), and get approval under [approvals.md](approvals.md). Creating accounts is an owner decision.
+- Where the platform allows, the account email should be a project address, not a personal one. Creating role mailboxes (such as `press@`) is **to define** (see [inbound press handling](../public-relations/inbound-press-handling.md)).
+- Before creating an unverified account: check the name is free on the target channel, check it matches [pick-your-ai-brand-kit/name-and-usage.md](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/blob/main/name-and-usage.md), and get approval under [approvals.md](approvals.md). Creating accounts is an owner decision.
 - Reddit, Hacker News and Product Hunt have community rules against self-promotion and vote manipulation. Read them before posting, and never ask anyone to upvote.
-- When an account is created, update the website's and org profile's links in a separate pull request to those repositories.
+- When an account is created or verified, update the website's and org profile's links in a separate pull request to those repositories.

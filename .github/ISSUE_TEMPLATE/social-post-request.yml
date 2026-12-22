@@ -16,10 +16,13 @@ body:
         - X / Twitter
         - LinkedIn
         - Bluesky
+        - Instagram
+        - Threads
         - Mastodon
         - YouTube
         - Reddit
         - Discord
+        - Hugging Face
         - Hacker News
         - Product Hunt
         - Other

@@ -4,9 +4,9 @@ No trademark registration for "Pick Your AI" or its logo was found in any source
 
 ## Our name and logo
 
-- Use the name as set out in [name-and-usage](../brand-kit/name-and-usage.md).
-- The repositories are licensed under MIT (see each `LICENSE`). Whether the MIT licence covers the logo and brand assets, or whether they need a separate brand policy, is **to define** (owner decision). Until decided, third parties may link and describe the project accurately but should ask before using the logo for anything beyond naming the project.
-- The logo files and brand assets are unmodified copies; do not alter or recolour them ([logo rules](../brand-kit/logo/README.md)).
+- Use the name as set out in [pick-your-ai-brand-kit/name-and-usage.md](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/blob/main/name-and-usage.md) and [decision 0002](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/blob/main/decisions/0002-logo-and-name.md) (**Pick Your AI**).
+- The repositories are licensed under MIT (see each `LICENSE`). Per the brand kit, the Pick Your AI name, the mark, and the lockups are excluded from MIT; third parties may use the name and unmodified logo files only to refer to Pick Your AI accurately without suggesting endorsement or partnership, and must ask owners before any other use ([logo rules](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/blob/main/logo/README.md#use-of-the-name-and-logo)).
+- The logo files and brand assets are unmodified copies; do not alter or recolour them ([logo rules](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/blob/main/logo/README.md)).
 
 ## Third-party names
 

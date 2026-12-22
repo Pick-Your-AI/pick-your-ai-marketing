@@ -39,13 +39,14 @@ No dates, targets or partner names are decided; everything not sourced is a plac
 
 ## 4. Channels
 
-| Channel                                  | Content             | Status                                                          |
-| ---------------------------------------- | ------------------- | --------------------------------------------------------------- |
-| Website / blog                           | {ANNOUNCEMENT_POST} | not planned                                                     |
-| X / Twitter, LinkedIn, Bluesky, Mastodon | {SHORT_POSTS}       | accounts not yet created / unknown                              |
-| YouTube                                  | {DEMO_VIDEO}        | account not yet created / unknown                               |
-| Reddit, Hacker News, Product Hunt        | {SUBMISSION}        | accounts not yet created / unknown; read each community's rules |
-| Events                                   | {TALK}              | see [community-and-events](../community-and-events/README.md)   |
+| Channel                             | Content             | Status                                                                                                   |
+| ----------------------------------- | ------------------- | -------------------------------------------------------------------------------------------------------- |
+| Website / blog                      | {ANNOUNCEMENT_POST} | not planned                                                                                              |
+| X / Twitter, LinkedIn, Bluesky      | {SHORT_POSTS}       | accounts linked on org profile; post drafts require approval ([approvals](../social-media/approvals.md)) |
+| YouTube                             | {DEMO_VIDEO}        | account linked on org profile; video and post require approval                                           |
+| Reddit                              | {SUBMISSION}        | subreddit linked on org profile (`r/PickYourAI`); read subreddit rules                                   |
+| Mastodon, Hacker News, Product Hunt | {SUBMISSION}        | unverified in [channel inventory](../social-media/channel-inventory.md); read each community's rules     |
+| Events                              | {TALK}              | see [community-and-events](../community-and-events/README.md)                                            |
 
 ## 5. Assets needed
 
@@ -69,7 +70,7 @@ No dates, targets or partner names are decided; everything not sourced is a plac
 - [ ] Accounts created and owners/2FA recorded, or channels dropped
 - [ ] Posts drafted and approved ([approvals](../social-media/approvals.md))
 - [ ] UTM links ready ([convention](../analytics/utm-convention.md))
-- [ ] Press kit current; contact is lars@pickyour.ai (interim)
+- [ ] Press kit current; contact is {PRESS_CONTACT} and the [press inquiry form](https://github.com/Pick-Your-AI/pick-your-ai-marketing/issues/new?template=press-inquiry.yml)
 - [ ] Moderation and DM coverage for launch day agreed
-- [ ] Mail authentication (SPF/DKIM) in place before any email is sent
+- [x] Mail authentication (SPF, DKIM, and DMARC) verified on 2026-12-05 (`pick-your-ai-research` #539; re-check if the mail host changes)
 - [ ] Review after launch scheduled by the owner (date {DATE})

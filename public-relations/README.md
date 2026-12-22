@@ -22,6 +22,6 @@ Material for dealing with journalists, bloggers and other media: the press kit, 
 
 ## Links
 
-- Brand kit: [../brand-kit/](../brand-kit/README.md)
-- Boilerplate: [../brand-kit/boilerplate.md](../brand-kit/boilerplate.md)
+- Brand kit: [pick-your-ai-brand-kit](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit)
+- Boilerplate: [pick-your-ai-brand-kit/boilerplate.md](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/blob/main/boilerplate.md)
 - Market research (linked, not duplicated): [pick-your-ai-market](https://github.com/Pick-Your-AI/pick-your-ai-market)

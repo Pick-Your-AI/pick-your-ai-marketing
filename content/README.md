@@ -19,6 +19,6 @@ Templates and planning for long-form content: blog posts, newsletter issues, cha
 
 ## Links
 
-- Voice and tone: [../brand-kit/voice-and-tone.md](../brand-kit/voice-and-tone.md)
+- Voice and tone: [pick-your-ai-brand-kit/voice-and-tone.md](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/blob/main/voice-and-tone.md)
 - Website changelog source: [pick-your-ai-website CHANGELOG.md](https://github.com/Pick-Your-AI/pick-your-ai-website/blob/main/CHANGELOG.md) (referred to in its README)
 - Mailing-list privacy: [../legal-and-compliance/gdpr-and-mailing-lists.md](../legal-and-compliance/gdpr-and-mailing-lists.md)

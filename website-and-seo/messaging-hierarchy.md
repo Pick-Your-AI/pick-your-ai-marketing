@@ -26,4 +26,4 @@ Not defined yet. Candidate groups from the product's description: people choosin
 
 ## Words to avoid
 
-Hype words (see [voice-and-tone](../brand-kit/voice-and-tone.md)), "registered non-profit", "charity", "recommendation" for preview results, and any real price for preview data.
+Hype words (see [voice-and-tone](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/blob/main/voice-and-tone.md)), "registered non-profit", "charity", "recommendation" for preview results, and any real price for preview data.
