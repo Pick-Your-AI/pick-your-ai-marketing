@@ -117,6 +117,7 @@ export function seek(t) {
 
   // Beat 2: the request.
   show($('ask'), vis(t, T.ask));
+  show($('demo-tag'), vis(t, T.tag));
   show($('request'), vis(t, T.chip));
   const n = Math.round(ramp(t, ...T.typing) * COPY.request.length);
   $('typed').textContent = COPY.request.slice(0, n);

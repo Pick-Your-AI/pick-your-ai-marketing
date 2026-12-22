@@ -10,7 +10,7 @@ export const SEED = 20261204;
 export const COPY = {
   // Beat 1: hook. `*…*` marks the words set in the accent colour (as the site's h1 does).
   hook: 'There’s a lot of *AI.*',
-  categories: ['apps', 'APIs', 'open models', 'GPUs', 'hardware'],
+  categories: ['apps', 'APIs', 'hosted models', 'GPUs', 'hardware'],
   // Beat 2: turn. Wording from the voice builder README ("Say what you need and it compares the
   // ways to run it"). The request is an example caption from the voice builder's own input
   // placeholder, labelled as a demo of a prototype.
@@ -45,6 +45,7 @@ export const TIMING = {
     [0.3, 2.55],
   ],
   ask: [2.95, 5.45],
+  tag: [3.1, 11.0],
   chip: [3.1, 8.75],
   typing: [3.35, 4.55],
   gather: [3.3, 5.3],
