@@ -7,7 +7,7 @@
 
 - [Repository Index](INDEX.md): Verified inventory of files on `main` and of unmerged proposals (`PR #1` and `PR #6` open; `PR #8` closed without merging).
 - [Draft Glossary](GLOSSARY.md): Provisional marketing domain terms (`draft`) and upper-ontology mappings.
-- [Local Roadmap](ROADMAP.md): Milestones grounded in open issues and PRs (`#1`, `#6`, `#9`–`#13`).
+- [Local Roadmap](ROADMAP.md): Milestones grounded in issues and PRs (`#1`, `#6`, `#9`–`#13`).
 - [Agent Instructions](AGENTS.md): Contributor and automation rules for factual sourcing, brand boundaries, and untrusted external text.
 - [Brand kit](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit): The organization's logo, colours, type, name usage, voice, boilerplate and image rules; marketing material follows it.
 - [Knowledge-Base dictionary (pinned `2927363c509d91bd800086ca124be5f181ae9a02`)](https://github.com/Pick-Your-AI/pick-your-ai-knowledge-base/tree/2927363c509d91bd800086ca124be5f181ae9a02/dictionary): Upstream `upper.json` and `terms.json`, the source of truth for what a term ID means. The dictionary is still a draft (`0.1.0-draft`) and no marketing terms are frozen yet; choosing them is tracked in `#12`. Until then, treat every `term.marketing.*` ID as draft.
@@ -25,7 +25,14 @@
 
 ## Agent readers of outside text
 
-- **`.github/workflows/pullfrog.yml`:** The only agent runner on `main`. It is a manual `workflow_dispatch` job that passes a caller-supplied `prompt` input to an agent, which can then read issue, pull request and comment text. Prompts given to it must carry the inoculation rules below.
+Three workflows on `main` run an agent:
+
+- **`.github/workflows/pullfrog.yml`:** A manual `workflow_dispatch` job that passes a caller-supplied `prompt` input to an agent, which can then read issue, pull request and comment text. Prompts given to it must carry the inoculation rules below.
+- **`.github/workflows/pullfrog-routine.yml`:** Reviews a pull request into `main` when it is opened, reopened, marked ready or updated, or when started by hand. Drafts and pull requests from the bots it lists are skipped. Its agents read the title, description, linked issues, diff, and earlier reviews and review comments. A separate job can post a comment review.
+- **`.github/workflows/pullfrog-final.yml`:** A manual `workflow_dispatch` job that takes a pull request number. Its agents read the same kinds of text, and it reports the `Pullfrog / Final merge review` check.
+
+Other workflows and tools:
+
 - **`.github/workflows/brand-check.yml`:** Calls the brand kit's reusable `brand-check` workflow (kit decision 0005) with only `mode` and `kit-ref` inputs; it takes no caller prompt.
 - No social-media, press or publishing bot, and no other agent skill or prompt that reads outside text, exists on `main`.
 
