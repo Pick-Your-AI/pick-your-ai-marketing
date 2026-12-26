@@ -28,7 +28,7 @@
 Three workflows on `main` run an agent:
 
 - **`.github/workflows/pullfrog.yml`:** A manual `workflow_dispatch` job that passes a caller-supplied `prompt` input to an agent, which can then read issue, pull request and comment text. Prompts given to it must carry the inoculation rules below.
-- **`.github/workflows/pullfrog-routine.yml`:** Reviews a pull request into `main` when it is opened, reopened, marked ready or updated, or when started by hand. Drafts and pull requests from the bots it lists are skipped. Its agents read the title, description, linked issues, diff, and earlier reviews and review comments. A separate job can post a comment review.
+- **`.github/workflows/pullfrog-routine.yml`:** Runs automatically on `pull_request_target` when a pull request into the default branch (`main`) is opened, reopened, marked ready or updated, skipping drafts and pull requests from the bots it lists. Manual `workflow_dispatch` runs from the default branch and takes the number of an open, non-draft pull request, including pull requests targeting other branches or opened by those bots. Its agents read the title, description, linked issues, diff, and earlier reviews and review comments. A separate job can post a comment review.
 - **`.github/workflows/pullfrog-final.yml`:** A manual `workflow_dispatch` job that takes a pull request number. Its agents read the same kinds of text, and it reports the `Pullfrog / Final merge review` check.
 
 Other workflows and tools:
