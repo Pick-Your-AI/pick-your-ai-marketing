@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Picker • Local LLM Benchmark</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080d14;color:#e3edf8;font:14px/1.5 "Segoe UI",Arial,sans-serif;color-scheme:dark;--a:#54e4ce;--l:#253342;--m:#9eafc3}main{max-width:1390px;margin:auto;padding:0 4vw 30px}
+header,.row,.bar,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{height:64px;border-bottom:1px solid var(--l)}strong{font-size:20px;letter-spacing:-.7px}b{color:var(--a)}.push{margin-left:auto}
+small,.mono,pre,time{font:12px/1.55 Consolas,monospace;color:var(--m)}small{letter-spacing:1.3px;font-size:11px;text-transform:uppercase}
+button,select,input{font:inherit;color:inherit;background:#141f2b;border:1px solid #354658;padding:8px 14px;border-radius:3px;max-width:100%;cursor:pointer}button:hover:enabled,select:hover{border-color:var(--a);color:var(--a)}button:disabled{opacity:.42;cursor:default}button.primary{background:var(--a);border-color:var(--a);color:#06241f;font-weight:650}button.primary:hover:enabled{background:#9df6e9;color:#041c18}input{accent-color:var(--a)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,3vw,42px);letter-spacing:-1.6px;font-weight:600}h2{font-size:16px;font-weight:600}p{color:var(--m)}.hero{position:relative;padding:27px 0 30px;isolation:isolate}.hero svg{position:absolute;inset:0 0 0 auto;width:48%;height:100%;z-index:-1}
+section,aside{background:#0e1621;border:1px solid var(--l);min-width:0}.grid{display:grid;grid-template-columns: minmax(255px,26%) 1fr;gap:16px}.pad,.bar{padding:15px 19px}.bar{border-bottom:1px solid var(--l)}.unit{padding:13px 0;border-bottom:1px solid var(--l);overflow-wrap:anywhere}.unit:last-child{border:0}.unit div{margin-top:4px}progress{width:100%;height:6px;appearance:none}progress::-webkit-progress-bar{background:#263647}progress::-webkit-progress-value{background:var(--a)}select{width:100%}summary{cursor:pointer;color:var(--a)}dialog{width:min(920px,95vw);background:#101a27;border:1px solid #415361;color:inherit;padding:22px}dialog::backdrop{background:#03070cd9}pre{white-space:pre-wrap;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:11px 15px;border-bottom:1px solid var(--l)}th{font:11px monospace;text-transform:uppercase;letter-spacing:1px;color:var(--m);background:#111c29}td:first-child{font-weight:550}td button{padding:4px 10px}.scroll{overflow:auto}nav button{background:none;border:none;border-bottom:2px solid transparent;border-radius:0;color:var(--m);padding:16px 5px}nav button.on{border-color:var(--a);color:var(--a)}.tag{font:12px monospace;color:var(--a);background:#12322f;padding:4px 8px}.muted{color:var(--m)}.warn{color:#ffc480}.box{padding:15px 18px;background:#111f2a;border-left:3px solid var(--a);margin:14px 0}.gap{margin-top:16px}#log{height:128px;overflow:auto;background:#0a111b;font:13px/1.85 Consolas,monospace;overflow-wrap:anywhere}time{margin-right:15px}#screen{min-height:290px}.meter{height:5px;background:var(--a);margin-top:5px}.actions{border-top:1px solid var(--l)}[hidden]{display:none!important}
+@media(max-width:850px){.grid{grid-template-columns:1fr}aside{order:2}.hero svg{opacity:.28}main{padding:0 12px}.hide{display:none}.bar{padding:10px}th,td{padding:9px}nav{gap:4px}button{padding:7px 10px}}
+</style>
+<body><main>
+<header><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#54e4ce" stroke-width="3"><path d="M3 22V10M9 29V3M15 24V8M21 21V11M27 18V14"/></svg><strong>PickYour<b>.AI</b></strong><small class="hide">/ &nbsp; Picker Bench</small><span class="push tag" id="mode"></span><button id="helper" hidden>Python helper</button><button id="help">Guide</button></header>
+<div class="hero"><svg id="wave" viewBox="0 0 600 150" preserveAspectRatio="none" aria-hidden="true"></svg><small style="color:var(--a)">Inference lab &nbsp; / &nbsp; Local performance</small><h1>LLM Benchmark</h1><p>Compare generation speed and first-token latency on this machine.</p></div>
+<div class="grid"><aside><div class="bar"><h2>System profile</h2><small class="push" id="platform"></small></div><div id="spec" class="pad"></div>
+<div class="bar" style="border-top:1px solid var(--l)"><h2>Analysis</h2><span class="push mono" id="key"></span></div>
+<div class="pad"><select id="brain" aria-label="Analysis model"><option value="">Local rules</option></select><p class="gap" id="advice"></p><button class="gap" id="router" hidden>Load OpenRouter models</button><div class="gap mono" id="notes"></div></div></aside>
+<div><section><div class="bar" style="padding-block:0"><nav><button class="on">Runtimes</button><button>Models</button><button>Results</button></nav><button class="push" id="scan">↻ &nbsp; Scan local ports</button></div>
+<div id="screen"></div>
+<div class="row pad actions"><button id="more">＋ Pull more models</button><span class="push mono" id="count"></span><button id="cancel" disabled>Cancel</button><button class="primary" id="run" disabled>▷ &nbsp; Run benchmark</button></div></section>
+<section class="gap"><div class="bar"><h2>Activity</h2><span class="tag" id="status">Ready</span><small class="push">128 tokens · 180 s limit</small></div><div class="pad" id="log" role="log"></div></section>
+<div class="row gap"><details><summary>Test protocol</summary><p>One discarded warm-up, one timed run per model. The output cap is 128 tokens. Models can stop early. TTFT means time to first token. An ≈ marks estimated counts or latency.</p><pre id="prompt"></pre></details><button class="push" id="json" disabled>↓ JSON</button><button id="md" disabled>↓ Markdown</button></div></div></div></main>
+<dialog id="modal"><div class="row"><h2 id="title"></h2><button class="push" onclick="$('modal').close()">Close ×</button></div><div id="content" class="gap"></div></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),esc=v=>String(v??'—').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),gb=n=>n?(n/1e9).toFixed(1)+' GB':'Unknown',fmt=n=>n==null?'—':n.toFixed(2),sleep=n=>new Promise(r=>setTimeout(r,n));
+const bridge=false,embedded='',promptText="Write a detailed field guide for a small research team setting up a remote weather station in a mountainous region. Explain how to choose a site, position instruments, estimate energy use, store observations, and maintain communications during poor weather. Include a practical example showing how the team would detect an inaccurate reading, compare it with nearby observations, and record a correction without losing the original data. Discuss seasonal changes, equipment maintenance, and the trade-offs between sampling frequency and battery life. Use plain English and specific examples for a reader with no engineering background. Start directly with the guide and continue for at least five hundred words. Avoid headings, lists, tables, code, and introductory remarks. Describe the sequence of actions in chronological order.",catalog=[["Ollama", 11434, "ollama", "https://ollama.com/download", 600, "/api/tags"], ["LM Studio", 1234, "lms", "https://lmstudio.ai", 500, "/v1/models"], ["Jan", 1337, "jan", "https://jan.ai", 400, "/v1/models"], ["GPT4All", 4891, "gpt4all", "https://gpt4all.io", 200, "/v1/models"], ["llama.cpp", 8080, "llama-server", "https://github.com/ggerganov/llama.cpp/releases", 50, "/v1/models"], ["KoboldCpp", 5001, "koboldcpp", "https://github.com/LostRuins/koboldcpp/releases", 100, "/api/v1/model"]],tags={"llama3.2:1b": 0.8, "qwen2.5:1.5b": 1, "gemma2:2b": 1.6, "llama3.2:3b": 2, "phi3.5:mini": 2.2, "mistral:7b": 4.1, "qwen2.5:7b": 4.7, "llama3.1:8b": 4.9};
+let states=catalog.map(([name,port,bin,url,mb,path])=>({name,port,url,mb,path,endpoint:'http://127.0.0.1:'+port})),models=[],selected=new Set(),results=[],page=0,busy=false,stop=false,ctrl,report,hw={},files=[],online=false,hasKey=false;
+for(let j=0;j<35;j++){
+let path='';for(let i=0;i<=600;i+=2){let y=79+(Math.sin(i/49+j*.08)*30+Math.sin(i/28-j*.04)*16+Math.cos(i/76+j*.09)*15+(j-17)*1.3)*Math.sin(i/600*Math.PI);path+=(i?'L':'M')+i+' '+y.toFixed(2)}
+$('wave').innerHTML+='<path d="'+path+'" stroke="hsl('+(170+j*2.7)+' 85% 67%)" stroke-opacity=".62" stroke-width=".85" fill="none"/>'}
+$('mode').textContent=bridge?'Local helper':embedded?'Portable + Python':'Browser only';$('prompt').textContent=promptText;
+function log(t){let l=$('log');l.insertAdjacentHTML('beforeend','<div><time>'+new Date().toLocaleTimeString('en-GB')+'</time>'+esc(t)+'</div>');l.scrollTop=l.scrollHeight}
+function modal(title,html){$('content').onchange=null;$('title').textContent=title;$('content').innerHTML=html;$('modal').showModal()}
+function table(headers,rows){return '<div class="scroll"><table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+function profile(){
+$('platform').textContent=hw.platform;
+$('spec').innerHTML=[['Processor',esc(hw.cpu_model)+'<div class="mono">'+esc(hw.cpu_cores)+' '+(bridge?'physical cores':'logical threads exposed')+'</div>'],['Memory',bridge?gb(hw.ram_available_bytes)+' free / '+gb(hw.ram_total_bytes)+'<progress value="'+hw.ram_available_bytes+'" max="'+hw.ram_total_bytes+'"></progress>':'<label><input id="ram" type="number" placeholder="Free RAM" min="0" style="width:72%"> GB</label>'],['Graphics',esc(hw.gpu_model||'Unavailable')+(bridge?'<div class="mono">VRAM '+gb(hw.gpu_vram_bytes)+' · Driver '+esc(hw.gpu_driver)+'</div>':'')],['Disk space',bridge?gb(hw.free_disk_bytes)+' free':'Hidden by browser']].map(([a,b])=>'<div class="unit"><small>'+a+'</small><div>'+b+'</div></div>').join('');
+if(!bridge)$('ram').oninput=e=>{hw.ram_available_bytes=Math.max(0,+e.target.value)*1e9||null;advise()};
+$('key').textContent=hasKey?'Key available':'Local only';$('router').hidden=!hasKey;advise()}
+function advise(){let cap=Math.max(hw.ram_available_bytes,hw.gpu_vram_bytes||0)*.7/1e9,fit=Object.keys(tags).filter(t=>tags[t]*1.15<=cap).at(-1);$('advice').textContent=cap?(fit?'Suggested starting point · '+fit:'No suggested model fits')+' using a 70% memory budget. Sizes are estimates.':"Enter free RAM for a model suggestion. Unknown memory sizes skip the capacity check."}
+function buttons(){ $('router').disabled=busy;$('brain').disabled=busy;
+$('count').textContent=selected.size+' selected';$('run').disabled=busy||!selected.size;$('cancel').disabled=!busy;$('scan').disabled=busy;$('more').disabled=busy;$('json').disabled=$('md').disabled=!report||busy;$('status').textContent=busy?'Working':stop?'Stopped':'Ready';
+}
+function render(n=page){
+page=n;document.querySelectorAll('nav button').forEach((b,i)=>{b.className=i===n?'on':'';b.onclick=()=>render(i)});buttons();
+let html='';
+if(!n){
+html=table(['Runtime','Port','Status','Models'],states.map((s,i)=>[esc(s.name),'<span class="mono">'+s.port+'</span>',s.server_running?'<b>● Online</b>':s.binary_path?'<span class="warn">Installed · start server</span>':s.checked?'<span class="muted">'+(bridge?'Undetected':'Unreachable')+'</span>':'<span class="muted">○ Unchecked</span>',s.count||'—']));
+if(!models.length)html+='<div class="pad"><p>'+(states[0].checked?(files.length?files.length+' GGUF files found. Start a compatible runtime.':bridge?'No models available. Install a runtime or start its local server, then retry.':'Start a local server and retry. Browser permissions or CORS may block a running server.'):'Scan the six loopback ports above to find available models.')+'</p></div>'
+}else if(n===1){
+html=models.length?table(['Include','Model','Provider','Size','Quant'],models.map((m,i)=>['<input aria-label="Include model '+i+'" type="checkbox" '+(selected.has(i)?'checked ':'')+(busy?'disabled':'')+' onchange="this.checked?selected.add('+i+'):selected.delete('+i+');buttons()">',esc(m.model),esc(m.runtime)+(m.cli?' CLI':''),gb(m.size_bytes),esc(m.quantization)])):'<div class="pad">No models detected. Start a runtime and scan again.</div>'
+}else{
+let max=Math.max(1,...results.map(r=>r.tps||0));html=results.length?table(['Model / runtime','Tokens/s','TTFT ms','Verdict'],[...results].sort((a,b)=>b.tps-a.tps).map(r=>['<details><summary>'+esc(r.model)+'</summary><pre>'+esc(JSON.stringify(r,null,2))+'</pre></details><span class="mono">'+esc(r.runtime)+'</span>',(r.tps_method==='wall-clock-approx'?'≈ ':'')+fmt(r.tps)+'<div class="meter" style="width:'+100*(r.tps||0)/max+'%"></div>',(r.ttft_method==='approx'?'≈ ':'')+fmt(r.ttft_ms),'<span class="'+(r.verdict==='PASS'?'tag':'warn')+'">'+esc(r.verdict)+'</span>'+(r.skip_reason?'<p>'+esc(r.skip_reason)+'</p>':'')+(['FAILED','TIMEOUT','SKIPPED'].includes(r.verdict)&&!busy?'<button onclick="retry('+results.indexOf(r)+')">Retry</button>':'')])):'<div class="pad">'+(busy?'Waiting for the first measurement…':'Run a benchmark to compare results.')+'</div>';
+if(report?.ranking.length)html+='<div class="pad">Fastest · <b>'+esc(report.ranking[0].model)+'</b></div>'
+}
+$('screen').innerHTML=html}
+function retry(i){let j=models.findIndex(x=>x.model===results[i].model&&x.i===results[i].i);if(j<0)return log('Rescan to locate this model.');selected=new Set([j]);start()}
+function limit(ms){ctrl=new AbortController();return AbortSignal.any([ctrl.signal,AbortSignal.timeout(ms)])}
+async function registry(i){
+let s=states[i],res=await fetch(s.endpoint+s.path,{signal:AbortSignal.timeout(4500),redirect:'error',credentials:'omit',cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);let d=await res.json(),items=i===0?d.models:i===5?[{id:d.result}]:d.data;
+return items.map(x=>{let model=x.id||x.name;if(typeof model!=='string')throw Error('Invalid model');return {i,model,runtime:s.name,family:x.details?.family||null,params:x.details?.parameter_size||model.match(/\d+(?:\.\d+)?b\b/i)?.[0]||null,quantization:x.details?.quantization_level||null,size_bytes:x.size||null}})}
+async function scan(){
+if(bridge)return job('scan');
+busy=true;stop=false;buttons();log('Checking 127.0.0.1 · six runtime APIs');
+models=(await Promise.all(states.map(async(s,i)=>{s.checked=true;try{let a=await registry(i);s.server_running=true;s.count=a.length;return a}catch{s.server_running=false;s.count=0;return []}}))).flat().sort((a,b)=>((parseFloat(a.params)||1e6)-(parseFloat(b.params)||1e6))||a.size_bytes-b.size_bytes);
+finishScan()}
+function finishScan(){selected=new Set(models.map((_,i)=>i));busy=false;$('scan').textContent='↻ Retry scan';log(models.length+' model(s) available. '+(models.length?'Review selection before running.':'Start a server or open the catalogue.'));render(models.length?1:0)}
+
+async function infer(m){
+let i=m.i;if(!(await registry(i)).some(x=>x.model===m.model))throw Error('Model absent from registry');
+let path=['/api/generate','/v1/completions','/v1/chat/completions','/v1/completions','/completion','/api/v1/generate'][i],body={prompt:promptText};
+if(!i)Object.assign(body,{model:m.model,stream:false,options:{num_predict:128}});
+else if(i===4)Object.assign(body,{n_predict:128,stream:true});
+else if(i===5)body.max_length=128;
+else{Object.assign(body,{model:m.model,stream:true,max_tokens:128,stream_options:{include_usage:true}});if(i===2){delete body.prompt;body.messages=[{role:'user',content:promptText}]}}
+if(stop)throw Error('Cancelled');let signal=limit(180000),start,send=()=>{start=performance.now();return fetch(states[i].endpoint+path,{method:'POST',credentials:'omit',redirect:'error',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal})};
+let res=await send();if(res.status===400&&body.stream_options){delete body.stream_options;res=await send()}
+if(!res.ok)throw Error('HTTP '+res.status);
+let out={tps_method:'api-fields',ttft_method:'measured'};
+if(i===0||i===5){
+let d=await res.json(),t=d.timings||d.results?.[0]?.timings;
+Object.assign(out,i?{tps:t?.predicted_per_second,tokens:t?.predicted_n,ttft_ms:performance.now()-start}:{tps:d.eval_count*1e9/d.eval_duration,load_ms:(d.load_duration||0)/1e6,tokens:d.eval_count,ttft_ms:((d.load_duration||0)+(d.prompt_eval_duration||0))/1e6});out.ttft_method='approx'
+}else{
+let reader=res.body.pipeThrough(new TextDecoderStream()).getReader(),buf='',first,byte,last,rate,count=0,tokens;
+loop:while(true){let {value,done}=await reader.read();if(done&&!buf)break;last=performance.now();byte??=last;buf+=(value||'')+(done?'\n':'');let lines=buf.split('\n');buf=lines.pop();
+for(let line of lines){if(!line.startsWith('data:'))continue;let raw=line.slice(5).trim();if(raw==='[DONE]')break loop;let d=JSON.parse(raw),c=d.choices?.[0];if(d.error)throw Error('Generation error');if(d.content||c?.text||c?.delta?.content){first??=last;count++}rate=d.timings?.predicted_per_second||rate;tokens=d.usage?.completion_tokens||d.timings?.predicted_n||tokens}if(done)break}
+if(!first)throw Error('No streamed content');if(!rate&&last<=byte)throw Error('Response buffered. Timing unavailable.');
+Object.assign(out,{tps:rate||(tokens||count)*1000/(last-byte),tokens:tokens||count,estimated_tokens:!tokens,ttft_ms:first-start});if(!rate&&(i===4||!tokens))out.tps_method='wall-clock-approx'}
+if(!Number.isFinite(out.tps)||out.tps<=0)throw Error('No valid generation timing');return out}
+async function start(){
+if(busy)return;busy=true;stop=false;results=[];report=null;render(2);
+if(bridge)return job('run',{ids:[...selected],brain:$('brain').value});
+for(let j of [...selected].sort((a,b)=>a-b)){
+if(stop)break;
+let m=models[j],r={...m,tps:null,ttft_ms:null,tps_method:'api-fields',ttft_method:null,verdict:'SKIPPED',skip_reason:null};
+let need=m.size_bytes||parseFloat(m.params)*650000000;
+if(hw.ram_available_bytes&&need*1.15>hw.ram_available_bytes)r.skip_reason='Insufficient estimated RAM';
+else for(let warm of [true,false]){
+try{log((warm?'Warm-up · ':'Measuring · ')+m.model);let data=await infer(m);if(stop)throw Error('Cancelled');if(!warm)Object.assign(r,data,{verdict:'PASS'})}
+catch(e){r.verdict=stop||warm?'SKIPPED':e.name==='TimeoutError'?'TIMEOUT':'FAILED';r.skip_reason=stop?'Cancelled':(warm?'Warm-up timeout / load failure · ':'')+e.message;break}}
+results.push(r);log(r.verdict+' · '+m.model);render(2)}
+let ranking=results.filter(r=>r.verdict==='PASS').map(({model,tps,runtime})=>({model,tps,runtime})).sort((a,b)=>b.tps-a.tps);
+report={schema_version:1,timestamp:new Date().toISOString(),hardware_fingerprint:{...hw},runtimes_found:states.filter(s=>s.server_running).map(s=>({...s,binary_path:null,version:null})),prompt_string:promptText,results,ranking,recommendation:{best_daily_driver:ranking[0]?.model||null,best_on_this_ram:results.filter(x=>x.tps&&x.size_bytes&&x.size_bytes*1.15<=hw.ram_available_bytes).sort((a,b)=>b.tps-a.tps)[0]?.model||null,notes:'Speed ranking only. Browser profile is partial. Free RAM is user supplied.'}};
+busy=false;render(2);log(stop?'Run cancelled':'Run complete · exports ready')}
+function save(data,name){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+function exportFile(ext){let data=JSON.stringify(report,null,2),name=report.timestamp.slice(0,19).replace(/[-:]/g,'').replace('T','-')+'-'+crypto.getRandomValues(new Uint8Array(3)).reduce((s,v)=>s+v.toString(16).padStart(2,'0'),'')+'.'+ext;
+save(ext==='json'?data:'# Picker Bench\n\n'+report.timestamp+'\n\n'+report.results.map(r=>'- '+r.model+' · '+r.runtime+' · '+r.verdict+' · '+fmt(r.tps)+' tokens/s · '+fmt(r.ttft_ms)+' ms').join('\n')+'\n\n## Full measurements\n\n~~~json\n'+data+'\n~~~',name)}
+function catalogue(){
+modal('Runtime & model catalogue','<p>Windows · macOS · Linux. All runtime installers are manual. Approximate sizes vary by release.</p>'+table(['Runtime','API','Port','Approx.','Source'],states.map((s,i)=>[s.name,['Ollama','OpenAI','OpenAI','OpenAI','llama-server','Kobold'][i],s.port,'~'+s.mb+' MB',bridge&&lastState?.offline?esc(s.url):'<button onclick="vendor('+i+')">Install ↗</button>']))+((bridge&&files.length&&!states.some(s=>s.server_running||s.binary_path))?'<p class="gap">GGUF files detected. Install a runtime first.</p>':'<h3 class="gap">Ollama models</h3><p>Default quantization varies by release. '+(online?'Pull requires the Ollama CLI.':'Run the displayed command yourself in a terminal.')+'</p>'+table(['Family','Tag','Approx.','Action'],Object.entries(tags).map(([t,n])=>[t.split(':')[0],t,'~'+n+' GB',online?'<button onclick="confirmPull(\''+t+'\')">Pull</button>':'<code>ollama pull '+t+'</code>']))+(online?'<button class="gap" onclick="hf()">Browse Hugging Face GGUF</button><div id="hf"></div>':'<p class="gap">For GGUF files, use your runtime’s model manager.</p>')))}
+function consent(title,msg,action,extra=false){
+modal(title,'<pre>'+esc(msg)+'</pre><p class="warn">This will write to disk and may require a manual installer.</p><p class="gap"><label><input id="agree" type="checkbox"> I approve this action.</label></p>'+(extra?'<p><label><input id="risk" type="checkbox"> No checksum verified here. I will check the vendor release.</label></p>':'')+'<button class="primary gap" id="ok" disabled>Continue</button>');
+$('content').onchange=()=>$('ok')&&($('ok').disabled=!$('agree').checked||(extra&&!$('risk').checked));$('ok').onclick=()=>{$('modal').close();action()}}
+function vendor(i){let s=states[i];consent('Open '+s.name+' website',s.url+'\nLanding page — exact asset resolved at download time.\nSize resolved at download. Use your browser’s download folder and vendor default install path.\nEndpoint '+s.endpoint+'\nCheck disk space (twice the download plus 1 GB). Run the installer yourself, then retry the scan.',()=>{window.open(s.url,'_blank','noopener,noreferrer');log('Install manually, then retry the scan.');if(bridge)job('poll',{index:i})},true)}
+$('help').onclick=()=>modal('Getting started','<p>1. Install a runtime and load a local model. Enable its API server on the listed port.</p><p class="gap">2. Scan local ports. Review the Models tab, then run the benchmark. Keep this tab active.</p><p class="gap">3. Expand a model in Results for method, size and timing details. Export JSON or Markdown.</p><div class="box">'+(bridge?'OpenRouter is optional in local mode. Selecting a cloud model sends hardware specifications and registered model names for analysis. No prompts or generated text from your own chats are read.':'This file only contacts the six loopback APIs when scanning or benchmarking. Browser permissions, CORS or authentication may prevent access. Use the helper edition if a running server is unreachable. The browser cannot inspect files, install software, or read environment credentials.')+'</div><p>Retry starts a new report. Export before rerunning. Cancelling stops the queue. A runtime may finish a request already sent.</p>');
+$('scan').onclick=scan;$('more').onclick=catalogue;$('run').onclick=start;$('json').onclick=()=>exportFile('json');$('md').onclick=()=>exportFile('md');$('cancel').onclick=()=>{stop=true;ctrl?.abort();if(bridge)rpc('cancel');log('Cancellation requested')};
+if(!bridge){
+let gl,ex;try{gl=document.createElement('canvas').getContext('webgl');ex=gl?.getExtension('WEBGL_debug_renderer_info')}catch{}
+hw={hostname:null,platform:navigator.userAgentData?.platform||navigator.platform,cpu_model:'Browser profile',cpu_cores:navigator.hardwareConcurrency||null,ram_available_bytes:null,ram_total_bytes:null,gpu_model:ex?gl.getParameter(ex.UNMASKED_RENDERER_WEBGL):null,gpu_driver:null,gpu_vram_bytes:null,free_disk_bytes:null};
+profile();render();log('Ready · no external services connected');log('Scan local ports to discover models, or open the catalogue to get started.')}
+
+</script></body></html>
